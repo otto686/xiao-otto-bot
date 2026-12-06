@@ -194,7 +194,7 @@
 
     .love-fill {
       height: 100%;
-      width: 20%;
+      width: 0%;
       background: linear-gradient(90deg, #FF9A8B 0%, #FF6A88 100%);
       border-radius: 999px;
       transition: width 0.4s ease;
@@ -513,7 +513,7 @@
     <!-- 亲密度 & 考完兑换券 -->
     <div class="love-bar-card">
       <div class="love-top">
-        <span>💖 亲密度：<span id="loveVal">20</span>/100</span>
+        <span>💖 亲密度：<span id="loveVal">0</span>/100</span>
         <button class="coupon-btn hidden" id="couponBtn">🎁 领兑换券</button>
       </div>
       <div class="love-track">
@@ -750,13 +750,18 @@
       <div style="font-size:20px;flex-shrink:0;">✨</div>
     </div>
 
-    <div class="footer-tip">💡 iPhone 点 Safari 底部「分享 → 添加到主屏幕」，就能把 otto小狗放到桌面啦</div>
+    <div class="footer-tip">
+      💡 iPhone 点 Safari 底部「分享 → 添加到主屏幕」，就能把 otto小狗放到桌面啦
+      <div style="margin-top:8px;">
+        <button id="resetAllBtn" style="border:none;background:transparent;color:#B9A495;font-size:11px;cursor:pointer;text-decoration:underline;">🔄 重置亲密度与打卡记录</button>
+      </div>
+    </div>
   </div>
 
   <script>
-    const TODAY_KEY = "otto_westie_" + new Date().toISOString().slice(0, 10);
-    const LOVE_KEY = "otto_westie_love";
-    const CD_KEY = "otto_westie_countdowns_v1";
+    const TODAY_KEY = "otto_westie_v2_" + new Date().toISOString().slice(0, 10);
+    const LOVE_KEY = "otto_westie_love_v2";
+    const CD_KEY = "otto_westie_countdowns_v2";
 
     const DEFAULT_COUNTDOWNS = [
       { id: "exam_default", name: "期末考试", date: "2027-01-15" }
@@ -895,8 +900,8 @@
     }
 
     function loadLove() {
-      const v = parseInt(localStorage.getItem(LOVE_KEY) || "20", 10);
-      return isNaN(v) ? 20 : Math.min(100, Math.max(0, v));
+      const v = parseInt(localStorage.getItem(LOVE_KEY) || "0", 10);
+      return isNaN(v) ? 0 : Math.min(100, Math.max(0, v));
     }
 
     let love = loadLove();
@@ -1097,6 +1102,24 @@
       noteIdx = (noteIdx + 1) % NOTES.length;
       document.getElementById("noteText").textContent = NOTES[noteIdx];
       spawnHeart("💌");
+    });
+
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      if (!confirm("确定要把亲密度、今日打卡和倒计时全部重置归零吗？")) return;
+      localStorage.removeItem(TODAY_KEY);
+      localStorage.removeItem(LOVE_KEY);
+      localStorage.removeItem(CD_KEY);
+      love = 0;
+      addLove(0);
+      state.meal = 0;
+      state.water = 0;
+      state.study = 0;
+      saveState(state);
+      countdowns = [...DEFAULT_COUNTDOWNS];
+      saveCountdowns(countdowns);
+      renderCountdowns();
+      setMode("default");
+      setSpeech("汪！已经全部重新归零啦🐾 笑笑主人，咱们从现在开始一起攒新的亲密度吧！");
     });
   </script>
 </body>
