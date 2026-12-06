@@ -1,0 +1,65 @@
+name: 小奥托每日陪伴推送
+
+on:
+  schedule:
+    # 注意：GitHub Actions 使用 UTC 时间（北京时间 - 8小时）
+    # 08:15 北京时间 -> 00:15 UTC（早安 + 今日英语小目标）
+    - cron: "15 0 * * *"
+    # 10:30 北京时间 -> 02:30 UTC（上午喝水提醒）
+    - cron: "30 2 * * *"
+    # 12:15 北京时间 -> 04:15 UTC（午饭提醒）
+    - cron: "15 4 * * *"
+    # 16:00 北京时间 -> 08:00 UTC（下午防犯困 + 英语夸夸）
+    - cron: "0 8 * * *"
+    # 18:15 北京时间 -> 10:15 UTC（晚饭提醒：多吃点饭！）
+    - cron: "15 10 * * *"
+    # 21:00 北京时间 -> 13:00 UTC（晚间复盘 + 秘密小纸条）
+    - cron: "0 13 * * *"
+    # 23:30 北京时间 -> 15:30 UTC（放下手机哄睡）
+    - cron: "30 15 * * *"
+
+  # 支持在 GitHub 页面手动点一下立即测试任意时段
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "选择要测试的推送时段"
+        required: true
+        default: "morning"
+        type: choice
+        options:
+          - morning
+          - water_morning
+          - lunch
+          - afternoon
+          - dinner
+          - evening
+          - sleep
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 配置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 运行小奥托推送
+        env:
+          WECHAT_APP_ID: ${{ secrets.WECHAT_APP_ID }}
+          WECHAT_APP_SECRET: ${{ secrets.WECHAT_APP_SECRET }}
+          WECHAT_OPEN_ID: ${{ secrets.WECHAT_OPEN_ID }}
+          WECHAT_TEMPLATE_ID: ${{ secrets.WECHAT_TEMPLATE_ID }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
+          AI_MODEL: ${{ secrets.AI_MODEL }}
+          BARK_URL: ${{ secrets.BARK_URL }}
+        run: |
+          SLOT="${{ github.event.inputs.slot }}"
+          if [ -z "$SLOT" ]; then
+            SLOT="auto"
+          fi
+          python bot.py --slot "$SLOT"
