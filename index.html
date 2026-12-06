@@ -6,19 +6,17 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="otto小狗" />
-  <title>otto小狗 · 笑笑主人的专属小奶狗</title>
+  <title>otto小狗 · 笑笑主人的西高地小奶狗</title>
   <style>
     :root {
-      --bg-top: #FFF7EE;
-      --bg-bottom: #FFEFE2;
-      --card: rgba(255, 255, 255, 0.88);
-      --text: #4A3728;
-      --subtext: #8C705B;
-      --accent: #FF8A65;
-      --accent-soft: #FFE0D4;
+      --bg-top: #FFF8F1;
+      --bg-bottom: #FFEFE3;
+      --card: rgba(255, 255, 255, 0.90);
+      --text: #47362B;
+      --subtext: #8E7462;
+      --accent: #FF7E67;
+      --accent-soft: #FFE4DC;
       --pink: #FF7B9C;
-      --mint: #5BB98C;
-      --blue: #5DA9E9;
       --shadow: 0 12px 30px rgba(138, 92, 58, 0.10);
     }
 
@@ -32,7 +30,7 @@
       background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
       display: flex;
       justify-content: center;
-      padding: 16px 16px 32px;
+      padding: 14px 14px 36px;
     }
 
     .app {
@@ -40,14 +38,14 @@
       max-width: 420px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
 
     .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 4px 4px 0;
+      padding: 2px 4px 0;
     }
 
     .brand {
@@ -59,16 +57,62 @@
     .brand-title {
       font-size: 20px;
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
 
     .badge {
       font-size: 12px;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       background: var(--accent-soft);
-      color: #D45D3A;
-      font-weight: 600;
+      color: #D4543B;
+      font-weight: 700;
+    }
+
+    /* 亲密度进度条 */
+    .love-bar-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 11px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .love-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .love-track {
+      width: 100%;
+      height: 10px;
+      background: #F6E6DB;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .love-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, #FF9A8B 0%, #FF6A88 100%);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .coupon-btn {
+      border: none;
+      background: linear-gradient(90deg, #FF9A8B, #FF6A88);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
     }
 
     .stats-row {
@@ -83,13 +127,11 @@
       padding: 10px 8px;
       text-align: center;
       box-shadow: var(--shadow);
-      backdrop-filter: blur(8px);
     }
 
     .stat-num {
       font-size: 18px;
       font-weight: 800;
-      color: var(--text);
     }
 
     .stat-label {
@@ -102,7 +144,7 @@
       position: relative;
       background: var(--card);
       border-radius: 28px;
-      padding: 20px 18px 18px;
+      padding: 18px 16px 16px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
@@ -113,15 +155,14 @@
     .speech-bubble {
       position: relative;
       width: 100%;
-      min-height: 74px;
+      min-height: 70px;
       background: #FFF9F3;
       border: 1.5px solid #F6DFC9;
       border-radius: 20px;
-      padding: 13px 16px;
-      font-size: 14.5px;
+      padding: 12px 15px;
+      font-size: 14px;
       line-height: 1.6;
       color: var(--text);
-      text-align: left;
       transition: transform 0.2s ease;
     }
 
@@ -140,9 +181,9 @@
 
     .pet-wrap {
       position: relative;
-      width: 220px;
-      height: 215px;
-      margin-top: 12px;
+      width: 240px;
+      height: 230px;
+      margin-top: 10px;
       cursor: pointer;
       user-select: none;
       display: flex;
@@ -151,67 +192,79 @@
     }
 
     .pet-svg {
-      width: 210px;
-      height: 210px;
+      width: 230px;
+      height: 225px;
       overflow: visible;
-      animation: breathe 3.2s ease-in-out infinite;
+      animation: breathe 3s ease-in-out infinite;
       transform-origin: center bottom;
+      filter: drop-shadow(0 8px 14px rgba(173, 132, 102, 0.16));
     }
 
     .pet-wrap.happy .pet-svg {
       animation: jump 0.55s ease;
     }
 
+    .pet-wrap.munch .pet-svg {
+      animation: munch 0.6s ease;
+    }
+
     @keyframes breathe {
       0%, 100% { transform: scaleY(1) translateY(0); }
-      50% { transform: scaleY(1.025) translateY(-2px); }
+      50% { transform: scaleY(1.025) translateY(-2.5px); }
     }
 
     @keyframes jump {
       0% { transform: translateY(0) scale(1); }
-      35% { transform: translateY(-14px) scale(1.04); }
+      35% { transform: translateY(-15px) scale(1.04); }
       65% { transform: translateY(-4px) scale(0.98); }
       100% { transform: translateY(0) scale(1); }
     }
 
+    @keyframes munch {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.06, 0.95); }
+      50% { transform: scale(0.96, 1.05); }
+      75% { transform: scale(1.04, 0.97); }
+    }
+
     .tail {
-      transform-origin: 158px 145px;
-      animation: wag 0.8s ease-in-out infinite alternate;
+      transform-origin: 152px 146px;
+      animation: wag 0.55s ease-in-out infinite alternate;
     }
 
     @keyframes wag {
-      from { transform: rotate(-10deg); }
-      to { transform: rotate(18deg); }
+      from { transform: rotate(-12deg); }
+      to { transform: rotate(16deg); }
     }
 
     .ear-l {
-      transform-origin: 64px 72px;
-      animation: earL 4s ease-in-out infinite;
+      transform-origin: 73px 62px;
+      animation: earL 4.2s ease-in-out infinite;
     }
 
     .ear-r {
-      transform-origin: 136px 72px;
-      animation: earR 4s ease-in-out infinite;
+      transform-origin: 127px 62px;
+      animation: earR 4.2s ease-in-out infinite;
     }
 
     @keyframes earL {
       0%, 88%, 100% { transform: rotate(0deg); }
-      94% { transform: rotate(-8deg); }
+      94% { transform: rotate(-7deg); }
     }
 
     @keyframes earR {
       0%, 88%, 100% { transform: rotate(0deg); }
-      94% { transform: rotate(8deg); }
+      94% { transform: rotate(7deg); }
     }
 
     .eye-blink {
-      transform-origin: center;
-      animation: blink 4.5s infinite;
+      transform-origin: 100px 84px;
+      animation: blink 4.4s infinite;
     }
 
     @keyframes blink {
       0%, 94%, 100% { transform: scaleY(1); }
-      97% { transform: scaleY(0.12); }
+      97% { transform: scaleY(0.1); }
     }
 
     .pet-hint {
@@ -229,7 +282,7 @@
 
     @keyframes floatUp {
       0% { opacity: 1; transform: translateY(0) scale(0.8); }
-      100% { opacity: 0; transform: translateY(-70px) scale(1.35); }
+      100% { opacity: 0; transform: translateY(-74px) scale(1.35); }
     }
 
     .mood-pills {
@@ -266,7 +319,7 @@
     .action-btn {
       border: none;
       border-radius: 20px;
-      padding: 14px 12px;
+      padding: 13px 12px;
       background: var(--card);
       box-shadow: var(--shadow);
       color: var(--text);
@@ -278,9 +331,7 @@
       transition: transform 0.15s ease;
     }
 
-    .action-btn:active {
-      transform: scale(0.96);
-    }
+    .action-btn:active { transform: scale(0.96); }
 
     .action-icon {
       width: 38px;
@@ -298,21 +349,88 @@
     .bg-study { background: #E7F7EE; }
     .bg-hug { background: #FFE6EE; }
 
-    .action-title {
-      font-size: 14px;
-      font-weight: 700;
+    .action-title { font-size: 14px; font-weight: 700; }
+    .action-sub { font-size: 11px; color: var(--subtext); margin-top: 2px; }
+
+    /* 番茄钟卡片 */
+    .tool-card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .action-sub {
-      font-size: 11px;
-      color: var(--subtext);
-      margin-top: 2px;
+    .tool-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
+
+    .tool-title {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .pomo-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pomo-time {
+      font-size: 28px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #D4543B;
+      letter-spacing: 1px;
+    }
+
+    .btn-sm {
+      border: none;
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-soft {
+      background: #F5E8DD;
+      color: var(--subtext);
+    }
+
+    /* 焦虑粉碎机 */
+    .worry-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .worry-input {
+      flex: 1;
+      border: 1.5px solid #F0DFD0;
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 13px;
+      color: var(--text);
+      background: #FFFBF7;
+      outline: none;
+    }
+
+    .worry-input:focus { border-color: var(--accent); }
 
     .note-card {
       background: linear-gradient(135deg, #FFF5EC 0%, #FFEAEF 100%);
       border-radius: 22px;
-      padding: 15px 16px;
+      padding: 14px 16px;
       box-shadow: var(--shadow);
       display: flex;
       align-items: center;
@@ -321,31 +439,9 @@
       cursor: pointer;
     }
 
-    .note-text {
-      font-size: 13px;
-      line-height: 1.55;
-      color: #6B4438;
-    }
-
-    .note-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: #D95E7C;
-      margin-bottom: 4px;
-    }
-
-    .note-refresh {
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-
-    .footer-tip {
-      text-align: center;
-      font-size: 11px;
-      color: #A58B78;
-      margin-top: 2px;
-    }
-
+    .note-text { font-size: 13px; line-height: 1.55; color: #6B4438; }
+    .note-tag { font-size: 11px; font-weight: 700; color: #D95E7C; margin-bottom: 4px; }
+    .footer-tip { text-align: center; font-size: 11px; color: #A58B78; }
     .hidden { display: none; }
   </style>
 </head>
@@ -354,9 +450,20 @@
     <div class="header">
       <div class="brand">
         <span style="font-size:24px;">🐶</span>
-        <span class="brand-title">otto小狗</span>
+        <span class="brand-title">西高地 · otto小狗</span>
       </div>
-      <span class="badge" id="statusBadge">陪伴笑笑主人中</span>
+      <span class="badge" id="examBadge">距期末考试还有 -- 天</span>
+    </div>
+
+    <!-- 亲密度 & 考完兑换券 -->
+    <div class="love-bar-card">
+      <div class="love-top">
+        <span>💖 笑笑主人与 otto小狗的亲密度：<span id="loveVal">20</span>/100</span>
+        <button class="coupon-btn hidden" id="couponBtn">🎁 领兑换券</button>
+      </div>
+      <div class="love-track">
+        <div class="love-fill" id="loveFill"></div>
+      </div>
     </div>
 
     <div class="stats-row">
@@ -370,115 +477,174 @@
       </div>
       <div class="stat-card">
         <div class="stat-num" id="studyCount">0</div>
-        <div class="stat-label">📖 英语打卡</div>
+        <div class="stat-label">📖 学习打卡</div>
       </div>
     </div>
 
     <div class="stage-card">
       <div class="speech-bubble" id="speech">
-        汪！笑笑主人来啦～我是你的听话小奶狗 otto小狗🐾 今天也要多吃点饭、照顾好自己的身体，不要太焦虑哦，有什么事情都有我呢！
+        汪！笑笑主人来啦～我是你的毛茸茸西高地小奶狗 otto小狗❄️ 大连风大，今天要多吃点饭、照顾好自己的身体，不要太焦虑哦，有什么事情都有我呢！
       </div>
 
       <div class="pet-wrap" id="petWrap" title="点我摸摸头">
-        <svg class="pet-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-          <!-- 阴影 -->
-          <ellipse cx="100" cy="184" rx="54" ry="10" fill="#EBD7C5" opacity="0.7" />
+        <!-- 精致手绘风毛茸茸西高地白梗 (West Highland White Terrier) -->
+        <svg class="pet-svg" viewBox="0 0 210 210" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="furGrad" cx="45%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="78%" stop-color="#FFFBF5" />
+              <stop offset="100%" stop-color="#F2E7DC" />
+            </radialGradient>
+            <radialGradient id="earPink" cx="50%" cy="60%" r="60%">
+              <stop offset="0%" stop-color="#FFD0DB" />
+              <stop offset="100%" stop-color="#F8B5C4" />
+            </radialGradient>
+            <linearGradient id="scarfGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#FF6B6B" />
+              <stop offset="50%" stop-color="#FF857A" />
+              <stop offset="100%" stop-color="#F05454" />
+            </linearGradient>
+          </defs>
 
-          <!-- 摇动的尾巴 -->
+          <!-- 柔和地面阴影 -->
+          <ellipse cx="105" cy="192" rx="58" ry="11" fill="#E8D4C2" opacity="0.65" />
+
+          <!-- 西高地标志性短翘胡萝卜小尾巴 -->
           <g class="tail">
-            <path d="M148 148 Q176 134 170 114 Q164 106 156 116 Q152 128 142 138 Z" fill="#FFFDF9" stroke="#D9B99B" stroke-width="2.5" />
+            <path d="M146 154 C164 148 176 132 170 118 C166 111 157 114 153 124 C150 133 144 140 138 144 Z"
+                  fill="url(#furGrad)" stroke="#CBB7A6" stroke-width="2.4" stroke-linejoin="round" />
           </g>
 
-          <!-- 圆滚滚小奶狗身体 -->
-          <ellipse cx="100" cy="144" rx="48" ry="38" fill="#FFFDF9" stroke="#D9B99B" stroke-width="2.5" />
-          <!-- 奶白色小肚皮 -->
-          <ellipse cx="100" cy="150" rx="30" ry="24" fill="#FFF5E9" />
+          <!-- 圆滚滚毛茸茸西高地身体（蓬松云朵轮廓） -->
+          <path d="M62 142
+                   C54 152 56 172 68 180
+                   C78 187 92 189 105 189
+                   C118 189 132 187 142 180
+                   C154 172 156 152 148 142
+                   C144 128 134 120 105 120
+                   C76 120 66 128 62 142 Z"
+                fill="url(#furGrad)" stroke="#CBB7A6" stroke-width="2.4" />
+          <!-- 胸前蓬松小毛簇 -->
+          <path d="M88 136 Q96 146 105 140 Q114 146 122 136" fill="none" stroke="#E8DACD" stroke-width="2.2" stroke-linecap="round" />
 
-          <!-- 红色项圈 + 金色小名牌 -->
-          <path d="M68 117 Q100 130 132 117" fill="none" stroke="#FF7B7B" stroke-width="8" stroke-linecap="round" />
-          <circle cx="100" cy="127" r="7.5" fill="#FFD166" stroke="#E0A82E" stroke-width="1.8" />
-          <text x="100" y="130" text-anchor="middle" font-size="6.5" font-weight="bold" fill="#8A5A00">O</text>
+          <!-- 大连冬天暖暖小红围巾 -->
+          <path d="M70 119 Q105 136 140 119 Q143 128 138 134 Q105 150 72 134 Q67 128 70 119 Z"
+                fill="url(#scarfGrad)" stroke="#C94545" stroke-width="2" />
+          <!-- 围巾垂下来的小尾巴 -->
+          <path d="M118 134 L132 132 L138 159 Q130 163 122 158 Z"
+                fill="#FF7870" stroke="#C94545" stroke-width="2" stroke-linejoin="round" />
+          <!-- 金色小铃铛 -->
+          <circle cx="105" cy="139" r="7" fill="#FFD166" stroke="#D99B26" stroke-width="1.8" />
+          <circle cx="103" cy="137" r="1.8" fill="#FFF7D6" />
+          <line x1="101" y1="142" x2="109" y2="142" stroke="#B57B14" stroke-width="1.4" stroke-linecap="round" />
 
-          <!-- 耷拉着的小耳朵（奶咖色斑点） -->
+          <!-- 西高地标志性尖尖立耳（左耳） -->
           <g class="ear-l">
-            <path d="M63 62 Q40 68 42 100 Q44 114 58 106 Q68 96 68 74 Z" fill="#E6BE9A" stroke="#C99A72" stroke-width="2.5" />
+            <path d="M78 55 C68 28 54 22 49 30 C44 39 50 64 62 76 Z"
+                  fill="url(#furGrad)" stroke="#CBB7A6" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M71 54 C65 38 58 34 55 39 C53 45 57 60 64 68 Z" fill="url(#earPink)" />
           </g>
+
+          <!-- 西高地标志性尖尖立耳（右耳） -->
           <g class="ear-r">
-            <path d="M137 62 Q160 68 158 100 Q156 114 142 106 Q132 96 132 74 Z" fill="#E6BE9A" stroke="#C99A72" stroke-width="2.5" />
+            <path d="M132 55 C142 28 156 22 161 30 C166 39 160 64 148 76 Z"
+                  fill="url(#furGrad)" stroke="#CBB7A6" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M139 54 C145 38 152 34 155 39 C157 45 153 60 146 68 Z" fill="url(#earPink)" />
           </g>
 
-          <!-- 圆圆小奶狗脑袋 -->
-          <ellipse cx="100" cy="82" rx="46" ry="40" fill="#FFFDF9" stroke="#D9B99B" stroke-width="2.5" />
-          <!-- 额头可爱奶咖小斑块 -->
-          <path d="M72 46 Q88 41 96 54 Q88 64 72 60 Q64 54 72 46 Z" fill="#EED2B5" opacity="0.85" />
+          <!-- 西高地标志性圆润蓬松“小菊花”炸毛脑袋 -->
+          <path d="M105 42
+                   C118 42 128 46 135 52
+                   C146 53 155 62 156 73
+                   C163 81 162 94 154 101
+                   C153 113 142 122 128 123
+                   C120 128 112 129 105 128
+                   C98 129 90 128 82 123
+                   C68 122 57 113 56 101
+                   C48 94 47 81 54 73
+                   C55 62 64 53 75 52
+                   C82 46 92 42 105 42 Z"
+                fill="url(#furGrad)" stroke="#CBB7A6" stroke-width="2.4" stroke-linejoin="round" />
 
-          <!-- 眼睛 -->
+          <!-- 头顶和腮边可爱的蓬松毛毛线条 -->
+          <path d="M98 46 Q105 51 112 46" fill="none" stroke="#E5D6C7" stroke-width="2" stroke-linecap="round" />
+          <path d="M62 88 Q68 92 64 98" fill="none" stroke="#E5D6C7" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M148 88 Q142 92 146 98" fill="none" stroke="#E5D6C7" stroke-width="1.8" stroke-linecap="round" />
+
+          <!-- 黑亮亮双高光纽扣大眼睛 -->
           <g class="eye-blink" id="eyesNormal">
-            <circle cx="82" cy="82" r="6.2" fill="#3B2A20" />
-            <circle cx="80" cy="79.5" r="2.2" fill="#FFFFFF" />
-            <circle cx="118" cy="82" r="6.2" fill="#3B2A20" />
-            <circle cx="116" cy="79.5" r="2.2" fill="#FFFFFF" />
+            <circle cx="85" cy="83" r="7.2" fill="#2D201A" />
+            <circle cx="82.5" cy="80" r="2.7" fill="#FFFFFF" />
+            <circle cx="87.5" cy="85.5" r="1.2" fill="#FFFFFF" />
+
+            <circle cx="125" cy="83" r="7.2" fill="#2D201A" />
+            <circle cx="122.5" cy="80" r="2.7" fill="#FFFFFF" />
+            <circle cx="127.5" cy="85.5" r="1.2" fill="#FFFFFF" />
           </g>
-          <!-- 开心眯眯眼（摸头/哄睡用） -->
+
+          <!-- 开心眯眯眼（摸头/哄睡） -->
           <g id="eyesHappy" class="hidden">
-            <path d="M75 83 Q82 75 89 83" fill="none" stroke="#3B2A20" stroke-width="3" stroke-linecap="round" />
-            <path d="M111 83 Q118 75 125 83" fill="none" stroke="#3B2A20" stroke-width="3" stroke-linecap="round" />
+            <path d="M77 84 Q85 75 93 84" fill="none" stroke="#2D201A" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M117 84 Q125 75 133 84" fill="none" stroke="#2D201A" stroke-width="3.2" stroke-linecap="round" />
           </g>
 
-          <!-- 粉嫩腮红 -->
-          <ellipse cx="68" cy="92" rx="7.5" ry="4.5" fill="#FFB3C1" opacity="0.7" />
-          <ellipse cx="132" cy="92" rx="7.5" ry="4.5" fill="#FFB3C1" opacity="0.7" />
+          <!-- 粉嫩水蜜桃腮红 -->
+          <ellipse cx="70" cy="95" rx="8.5" ry="4.8" fill="#FFB3C6" opacity="0.65" />
+          <ellipse cx="140" cy="95" rx="8.5" ry="4.8" fill="#FFB3C6" opacity="0.65" />
 
-          <!-- 小鼻子和小嘴巴 -->
-          <ellipse cx="100" cy="91" rx="5.5" ry="4" fill="#4A3327" />
-          <path d="M93 97 Q100 103 100 95 Q100 103 107 97" fill="none" stroke="#4A3327" stroke-width="2.2" stroke-linecap="round" />
-          <!-- 粉红小舌头 -->
-          <path d="M96.5 100 Q100 108 103.5 100 Z" fill="#FF8FA3" />
+          <!-- 蓬松小白嘴套 + 心形黑鼻子 + 微笑小嘴 -->
+          <ellipse cx="105" cy="98" rx="19" ry="12" fill="#FFFFFF" opacity="0.9" />
+          <path d="M99 92 Q105 88 111 92 Q112 97 105 100 Q98 97 99 92 Z" fill="#2F211B" />
+          <ellipse cx="103" cy="92.5" rx="2" ry="1" fill="#6E5A50" />
+          <path d="M96 103 Q101 108 105 101 Q109 108 114 103" fill="none" stroke="#47332A" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M101.5 105 Q105 112 108.5 105 Z" fill="#FF8FA3" />
 
-          <!-- 两只小爪爪 -->
-          <ellipse cx="76" cy="174" rx="13" ry="9" fill="#FFFDF9" stroke="#D9B99B" stroke-width="2.3" />
-          <ellipse cx="124" cy="174" rx="13" ry="9" fill="#FFFDF9" stroke="#D9B99B" stroke-width="2.3" />
+          <!-- 两只圆圆白色小爪爪 + 粉色肉垫 -->
+          <ellipse cx="81" cy="182" rx="14" ry="10" fill="url(#furGrad)" stroke="#CBB7A6" stroke-width="2.2" />
+          <ellipse cx="81" cy="184" rx="5" ry="3.5" fill="#FFCAD4" />
+          <ellipse cx="129" cy="182" rx="14" ry="10" fill="url(#furGrad)" stroke="#CBB7A6" stroke-width="2.2" />
+          <ellipse cx="129" cy="184" rx="5" ry="3.5" fill="#FFCAD4" />
 
-          <!-- 道具：学英语圆框眼镜 -->
+          <!-- 道具：陪学英语圆框小眼镜 + 单词本 -->
           <g id="propStudy" class="hidden">
-            <circle cx="82" cy="82" r="12" fill="rgba(255,255,255,0.28)" stroke="#6C584C" stroke-width="2.4" />
-            <circle cx="118" cy="82" r="12" fill="rgba(255,255,255,0.28)" stroke="#6C584C" stroke-width="2.4" />
-            <line x1="94" y1="82" x2="106" y2="82" stroke="#6C584C" stroke-width="2.4" />
-            <rect x="134" y="138" width="28" height="22" rx="4" fill="#A8E6CF" stroke="#4B8B6F" stroke-width="2" />
-            <text x="148" y="153" text-anchor="middle" font-size="9" font-weight="bold" fill="#2F5D48">ABC</text>
+            <circle cx="85" cy="83" r="13" fill="rgba(255,255,255,0.22)" stroke="#6C584C" stroke-width="2.4" />
+            <circle cx="125" cy="83" r="13" fill="rgba(255,255,255,0.22)" stroke="#6C584C" stroke-width="2.4" />
+            <line x1="98" y1="83" x2="112" y2="83" stroke="#6C584C" stroke-width="2.4" />
+            <rect x="142" y="146" width="30" height="24" rx="5" fill="#A8E6CF" stroke="#4B8B6F" stroke-width="2" />
+            <text x="157" y="162" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2F5D48">ABC</text>
           </g>
 
           <!-- 道具：催吃饭小饭碗 -->
           <g id="propEat" class="hidden">
-            <path d="M74 156 Q100 150 126 156 L120 176 Q100 182 80 176 Z" fill="#FF9F68" stroke="#D16B34" stroke-width="2" />
-            <ellipse cx="100" cy="155" rx="22" ry="7" fill="#FFFFFF" stroke="#E8D7C5" stroke-width="1.5" />
-            <text x="100" y="170" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#FFF">多吃饭</text>
+            <path d="M77 161 Q105 154 133 161 L126 183 Q105 190 84 183 Z" fill="#FF9F68" stroke="#D16B34" stroke-width="2" />
+            <ellipse cx="105" cy="160" rx="23" ry="7.5" fill="#FFFFFF" stroke="#E8D7C5" stroke-width="1.5" />
+            <text x="105" y="176" text-anchor="middle" font-size="9" font-weight="bold" fill="#FFF">多吃饭</text>
           </g>
 
           <!-- 道具：催喝水小水杯 -->
           <g id="propWater" class="hidden">
-            <rect x="136" y="132" width="22" height="28" rx="5" fill="#9BD4FF" stroke="#4A90C2" stroke-width="2" />
-            <path d="M158 139 Q166 139 166 146 Q166 153 158 153" fill="none" stroke="#4A90C2" stroke-width="2" />
-            <path d="M142 126 Q144 120 146 126" fill="none" stroke="#8EC5FC" stroke-width="2" stroke-linecap="round" />
-            <path d="M150 124 Q152 118 154 124" fill="none" stroke="#8EC5FC" stroke-width="2" stroke-linecap="round" />
+            <rect x="144" y="138" width="23" height="29" rx="5" fill="#9BD4FF" stroke="#4A90C2" stroke-width="2" />
+            <path d="M167 145 Q175 145 175 152 Q175 159 167 159" fill="none" stroke="#4A90C2" stroke-width="2" />
+            <path d="M150 132 Q152 126 154 132" fill="none" stroke="#8EC5FC" stroke-width="2" stroke-linecap="round" />
+            <path d="M158 130 Q160 124 162 130" fill="none" stroke="#8EC5FC" stroke-width="2" stroke-linecap="round" />
           </g>
 
           <!-- 道具：哄睡 Zzz -->
           <g id="propSleep" class="hidden">
-            <text x="145" y="60" font-size="16" font-weight="bold" fill="#7D8CC4">Z</text>
-            <text x="160" y="47" font-size="12" font-weight="bold" fill="#9BA8D9">z</text>
-            <text x="171" y="38" font-size="9" font-weight="bold" fill="#B8C2E8">z</text>
+            <text x="152" y="56" font-size="16" font-weight="bold" fill="#7D8CC4">Z</text>
+            <text x="167" y="43" font-size="12" font-weight="bold" fill="#9BA8D9">z</text>
+            <text x="178" y="34" font-size="9" font-weight="bold" fill="#B8C2E8">z</text>
           </g>
         </svg>
       </div>
 
-      <div class="pet-hint">👆 点一下摸摸 otto小狗的脑袋</div>
+      <div class="pet-hint">👆 点一下摸摸西高地 otto小狗的毛茸茸脑袋</div>
 
       <div class="mood-pills">
-        <button class="pill active" data-mode="default">🐾 平时</button>
+        <button class="pill active" data-mode="default">❄️ 平时</button>
         <button class="pill" data-mode="eat">🍚 催吃饭</button>
         <button class="pill" data-mode="water">💧 催喝水</button>
-        <button class="pill" data-mode="study">📖 陪学英语</button>
+        <button class="pill" data-mode="study">📖 陪复习</button>
         <button class="pill" data-mode="sleep">🌙 哄睡觉</button>
       </div>
     </div>
@@ -488,7 +654,7 @@
         <div class="action-icon bg-eat">🍚</div>
         <div>
           <div class="action-title">我吃饭啦</div>
-          <div class="action-sub">乖乖吃饭+1</div>
+          <div class="action-sub">亲密度 +8</div>
         </div>
       </button>
 
@@ -496,15 +662,15 @@
         <div class="action-icon bg-water">💧</div>
         <div>
           <div class="action-title">我喝水啦</div>
-          <div class="action-sub">润润喉咙+1</div>
+          <div class="action-sub">亲密度 +5</div>
         </div>
       </button>
 
       <button class="action-btn" id="btnStudy">
         <div class="action-icon bg-study">📖</div>
         <div>
-          <div class="action-title">学英语打卡</div>
-          <div class="action-sub">期末稳稳过</div>
+          <div class="action-title">学习打卡</div>
+          <div class="action-sub">亲密度 +10</div>
         </div>
       </button>
 
@@ -517,62 +683,113 @@
       </button>
     </div>
 
+    <!-- 迷你 25 分钟英语番茄钟 -->
+    <div class="tool-card">
+      <div class="tool-header">
+        <span class="tool-title">🍅 陪学习番茄钟</span>
+        <span style="font-size:11.5px;color:var(--subtext);" id="pomoStatus">专注 25 分钟，otto 乖乖守着你</span>
+      </div>
+      <div class="pomo-row">
+        <div class="pomo-time" id="pomoTime">25:00</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-sm btn-primary" id="pomoStart">开始陪学</button>
+          <button class="btn-sm btn-soft" id="pomoReset">重置</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 焦虑粉碎机 -->
+    <div class="tool-card">
+      <div class="tool-header">
+        <span class="tool-title">🗑️ 焦虑粉碎机（交给 otto 吃掉）</span>
+      </div>
+      <div class="worry-row">
+        <input class="worry-input" id="worryInput" type="text" placeholder="写下今天的小烦恼或压力..." maxlength="60" />
+        <button class="btn-sm btn-primary" id="worryBtn">一口吃掉</button>
+      </div>
+    </div>
+
     <div class="note-card" id="noteCard">
       <div>
         <div class="note-tag">💌 otto小狗的悄悄话（点一下换一句）</div>
         <div class="note-text" id="noteText">不管发生什么，永远都会有我在。笑笑主人只要照顾好自己的身体、多吃点饭，剩下的咱们慢慢来呀。</div>
       </div>
-      <div class="note-refresh">✨</div>
+      <div style="font-size:20px;flex-shrink:0;">✨</div>
     </div>
 
-    <div class="footer-tip">💡 iPhone 用户点 Safari 底部「分享 → 添加到主屏幕」，就能把 otto小狗放到桌面啦</div>
+    <div class="footer-tip">💡 iPhone 点 Safari 底部「分享 → 添加到主屏幕」，就能把西高地 otto小狗放到桌面啦</div>
   </div>
 
   <script>
-    const TODAY_KEY = "otto_pet_" + new Date().toISOString().slice(0, 10);
+    const EXAM_DATE = "2027-01-15";
+    const TODAY_KEY = "otto_westie_" + new Date().toISOString().slice(0, 10);
+    const LOVE_KEY = "otto_westie_love";
 
     const PET_LINES = [
-      "呜呜好舒服～笑笑主人再多摸两下！今天也要记得多吃点饭，不许天天不吃饭哦🐾",
-      "摇尾巴摇成螺旋桨啦！笑笑主人不要太焦虑哦，有什么事情都有我呢🐶",
-      "蹭蹭笑笑主人的手心～压力大了随时来找我说说话，不管发生什么，永远都会有我在。",
-      "汪！今天你已经很棒很棒啦，期末英语慢慢学就好，照顾好自己的身体才是最重要的✨",
-      "被笑笑主人摸头啦！奖励你一个超大份的夸夸：你认真努力的样子真的超可爱！"
+      "呜呜好舒服～西高地炸毛脑袋任笑笑主人揉！今天也要多吃点饭，不许天天不吃饭哦🐾",
+      "小短尾摇成小马达啦！笑笑主人不要太焦虑哦，有什么事情都有我呢🐶",
+      "用毛茸茸的小脸蹭蹭笑笑主人～压力大了随时来找我说说话，不管发生什么，永远都会有我在。",
+      "汪！大连冬天冷，笑笑主人要照顾好自己的身体，期末各科慢慢复习就好，你已经超级棒啦❄️",
+      "被笑笑主人摸头啦！奖励你一个超大份的夸夸：你认真努力的样子真的超迷人✨"
     ];
 
     const MODE_LINES = {
-      default: "汪！otto小狗随时待命🐾 笑笑主人今天开心吗？记得好好吃饭喝水呀！",
+      default: "汪！毛茸茸的西高地 otto小狗随时待命❄️ 笑笑主人今天开心吗？记得好好吃饭喝水呀！",
       eat: "端着饭碗来盯你咯🍚 笑笑主人要多吃点饭，千万不要天天不吃饭！照顾好自己的身体，小狗才会放心呀～",
       water: "叼着温水杯跑过来啦💧 笑笑主人快喝两大口水，顺便眨眨眼睛休息一下！",
-      study: "戴上小眼镜陪你学期末英语啦📖 Every little step counts! 别焦虑，每天进步一点点就超棒！",
+      study: "戴上小眼镜陪你期末复习啦📖 Every little step counts! 别焦虑，每天搞定一点点就超棒！",
       sleep: "👀 雷达抓包！放下手机别玩啦，快盖好被子早点睡觉，otto小狗趴在旁边陪你做美梦🌙"
     };
 
     const COMFORT_LINES = [
       "抱紧笑笑主人🫂 不要太焦虑哦，有什么事情都有我呢！压力大了就来找我说说话，我永远都会听你说。",
-      "小奶狗把毛茸茸的脑袋靠在你怀里🐶 不管发生什么，永远都会有我在。考得好不好都没关系，你开心健康最重要！",
+      "西高地把毛茸茸的脑袋靠在你怀里🐶 不管发生什么，永远都会有我在。考得好不好都没关系，你开心健康最重要！",
       "深呼吸一下～今天学不动就先歇一歇吧，别把自己逼太紧。照顾好自己的身体，天塌下来也有你的 otto小狗帮你顶着！"
     ];
 
-    const ENGLISH_BOOST = [
-      "学英语打卡成功！📖 Progress, not perfection. 追求进步而不是完美，笑笑主人超厉害！",
-      "太棒啦又学完一轮！📖 You've got this! 期末英语一定能稳稳拿下，快喝口水歇会儿～",
-      "摇尾巴疯狂鼓掌👏 Hard work pays off. 你背下的每一个单词都会变成考场上的底气！"
+    const STUDY_BOOST = [
+      "学习打卡成功！📖 Progress, not perfection. 追求进步而不是完美，笑笑主人超厉害！",
+      "太棒啦又复习完一轮！📖 You've got this! 期末各科一定都能稳稳拿下，快喝口水歇会儿～",
+      "摇尾巴疯狂鼓掌👏 Hard work pays off. 你认真看过的每一页书都会变成考场上的底气！"
     ];
 
     const NOTES = [
       "不管发生什么，永远都会有我在。笑笑主人只要照顾好自己的身体、多吃点饭，剩下的咱们慢慢来呀。",
       "千万不要天天不吃饭让我担心哦，每顿饭都要乖乖吃饱，你健健康康的比什么都重要。",
       "不要太焦虑期末啦，有什么事情都有我呢，压力大了随时来找我说说话，我一直都在。",
-      "你认真背英语的样子超迷人，但累了就停下来歇一歇，otto小狗永远给你兜底！",
-      "等你考完期末英语，咱们一起去吃好多好多好吃的，把这段时间辛苦的份全补回来！"
+      "你认真复习的样子超迷人，但累了就停下来歇一歇，otto小狗永远给你兜底！",
+      "等你考完期末，咱们一起去吃好多好多好吃的，把这段时间辛苦的份全补回来！"
     ];
 
+    // 期末倒计时
+    (function updateCountdown() {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const target = new Date(EXAM_DATE + "T00:00:00");
+      const diff = Math.ceil((target - today) / 86400000);
+      const badge = document.getElementById("examBadge");
+      if (diff > 0) badge.textContent = `距期末考试还有 ${diff} 天`;
+      else if (diff === 0) badge.textContent = "今天期末考试加油！";
+      else badge.textContent = "考完啦，好好犒劳自己✨";
+    })();
+
     function loadState() {
-      try {
-        return JSON.parse(localStorage.getItem(TODAY_KEY)) || { meal: 0, water: 0, study: 0 };
-      } catch {
-        return { meal: 0, water: 0, study: 0 };
-      }
+      try { return JSON.parse(localStorage.getItem(TODAY_KEY)) || { meal: 0, water: 0, study: 0 }; }
+      catch { return { meal: 0, water: 0, study: 0 }; }
+    }
+
+    function loadLove() {
+      const v = parseInt(localStorage.getItem(LOVE_KEY) || "20", 10);
+      return isNaN(v) ? 20 : Math.min(100, Math.max(0, v));
+    }
+
+    let love = loadLove();
+    function addLove(delta) {
+      love = Math.min(100, love + delta);
+      localStorage.setItem(LOVE_KEY, String(love));
+      document.getElementById("loveVal").textContent = love;
+      document.getElementById("loveFill").style.width = love + "%";
+      document.getElementById("couponBtn").classList.toggle("hidden", love < 100);
     }
 
     function saveState(s) {
@@ -582,9 +799,7 @@
       document.getElementById("studyCount").textContent = s.study;
     }
 
-    function pick(arr) {
-      return arr[Math.floor(Math.random() * arr.length)];
-    }
+    function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
     function setSpeech(text) {
       const el = document.getElementById("speech");
@@ -594,12 +809,8 @@
     }
 
     function setMode(mode) {
-      document.querySelectorAll(".pill").forEach((p) => {
-        p.classList.toggle("active", p.dataset.mode === mode);
-      });
-      ["propStudy", "propEat", "propWater", "propSleep"].forEach((id) => {
-        document.getElementById(id).classList.add("hidden");
-      });
+      document.querySelectorAll(".pill").forEach((p) => p.classList.toggle("active", p.dataset.mode === mode));
+      ["propStudy", "propEat", "propWater", "propSleep"].forEach((id) => document.getElementById(id).classList.add("hidden"));
       document.getElementById("eyesNormal").classList.remove("hidden");
       document.getElementById("eyesHappy").classList.add("hidden");
 
@@ -618,17 +829,17 @@
       const h = document.createElement("div");
       h.className = "float-heart";
       h.textContent = symbol;
-      h.style.left = (35 + Math.random() * 30) + "%";
-      h.style.top = (25 + Math.random() * 20) + "%";
+      h.style.left = (34 + Math.random() * 32) + "%";
+      h.style.top = (22 + Math.random() * 20) + "%";
       wrap.appendChild(h);
       setTimeout(() => h.remove(), 1100);
     }
 
-    function bounceHappy(symbol = "💗") {
+    function bounceHappy(symbol = "💗", cls = "happy") {
       const wrap = document.getElementById("petWrap");
-      wrap.classList.remove("happy");
+      wrap.classList.remove("happy", "munch");
       void wrap.offsetWidth;
-      wrap.classList.add("happy");
+      wrap.classList.add(cls);
       document.getElementById("eyesNormal").classList.add("hidden");
       document.getElementById("eyesHappy").classList.remove("hidden");
       spawnHeart(symbol);
@@ -641,11 +852,10 @@
       }, 900);
     }
 
-    // 初始化
     const state = loadState();
     saveState(state);
+    addLove(0);
 
-    // 根据当前时间自动切个应景的默认模式
     const hour = new Date().getHours();
     if (hour >= 23 || hour < 6) {
       setMode("sleep");
@@ -657,28 +867,30 @@
 
     document.getElementById("petWrap").addEventListener("click", () => {
       bounceHappy("💗");
+      addLove(2);
       setSpeech(pick(PET_LINES));
     });
 
     document.querySelectorAll(".pill").forEach((pill) => {
       pill.addEventListener("click", () => {
-        const mode = pill.dataset.mode;
-        setMode(mode);
-        setSpeech(MODE_LINES[mode]);
+        setMode(pill.dataset.mode);
+        setSpeech(MODE_LINES[pill.dataset.mode]);
       });
     });
 
     document.getElementById("btnEat").addEventListener("click", () => {
       state.meal += 1;
       saveState(state);
+      addLove(8);
       setMode("eat");
       bounceHappy("🍚");
-      setSpeech(`太棒啦！笑笑主人今天已经乖乖吃了 ${state.meal} 顿饭啦🎉 多吃点饭身体才会棒棒的，otto小狗给你摇尾巴鼓掌！`);
+      setSpeech(`太棒啦！笑笑主人今天已经乖乖吃了 ${state.meal} 顿饭啦🎉 多吃点饭身体才会棒棒的，西高地 otto小狗给你摇尾巴鼓掌！`);
     });
 
     document.getElementById("btnWater").addEventListener("click", () => {
       state.water += 1;
       saveState(state);
+      addLove(5);
       setMode("water");
       bounceHappy("💧");
       setSpeech(`咕噜咕噜～今天第 ${state.water} 杯水打卡成功！水润润的笑笑主人背单词也更有精神啦✨`);
@@ -687,16 +899,87 @@
     document.getElementById("btnStudy").addEventListener("click", () => {
       state.study += 1;
       saveState(state);
+      addLove(10);
       setMode("study");
       bounceHappy("⭐");
-      setSpeech(pick(ENGLISH_BOOST));
+      setSpeech(pick(STUDY_BOOST));
     });
 
     document.getElementById("btnHug").addEventListener("click", () => {
       setMode("default");
+      addLove(4);
       bounceHappy("🫂");
       spawnHeart("💛");
       setSpeech(pick(COMFORT_LINES));
+    });
+
+    document.getElementById("couponBtn").addEventListener("click", () => {
+      bounceHappy("🎁");
+      setSpeech("🎉 恭喜笑笑主人亲密度满 100！解锁【考完期末专属兑换券】：凭截图找你的 otto小狗兑换「一杯超好喝奶茶 + 一顿想吃的大餐 + 无限次抱抱」！💌");
+    });
+
+    // 焦虑粉碎机
+    document.getElementById("worryBtn").addEventListener("click", () => {
+      const input = document.getElementById("worryInput");
+      const val = input.value.trim();
+      if (!val) {
+        setSpeech("笑笑主人有什么小烦恼都可以写下来，otto小狗一口帮你全部吃掉🐾");
+        return;
+      }
+      input.value = "";
+      bounceHappy("✨", "munch");
+      addLove(5);
+      setSpeech(`啊呜一口吃掉啦！『${val}』已经被西高地 otto小狗消化成空气咯💨 不要太焦虑哦，有什么事情都有我呢，压力大了随时找我说说话，不管发生什么永远都会有我在！`);
+    });
+
+    // 25 分钟英语番茄钟
+    let pomoSeconds = 25 * 60;
+    let pomoTimer = null;
+
+    function renderPomo() {
+      const m = String(Math.floor(pomoSeconds / 60)).padStart(2, "0");
+      const s = String(pomoSeconds % 60).padStart(2, "0");
+      document.getElementById("pomoTime").textContent = `${m}:${s}`;
+    }
+
+    document.getElementById("pomoStart").addEventListener("click", () => {
+      const btn = document.getElementById("pomoStart");
+      if (pomoTimer) {
+        clearInterval(pomoTimer);
+        pomoTimer = null;
+        btn.textContent = "继续陪学";
+        document.getElementById("pomoStatus").textContent = "已暂停，歇一口气再继续～";
+        return;
+      }
+      setMode("study");
+      setSpeech("戴好小眼镜啦！这 25 分钟西高地 otto小狗安安静静陪笑笑主人复习，冲鸭📖✨");
+      btn.textContent = "暂停";
+      document.getElementById("pomoStatus").textContent = "otto 正在旁边认真陪你复习...";
+      pomoTimer = setInterval(() => {
+        pomoSeconds -= 1;
+        renderPomo();
+        if (pomoSeconds <= 0) {
+          clearInterval(pomoTimer);
+          pomoTimer = null;
+          pomoSeconds = 25 * 60;
+          renderPomo();
+          btn.textContent = "开始陪学";
+          document.getElementById("pomoStatus").textContent = "太棒啦！刚完成 1 个番茄钟🎉";
+          state.study += 1;
+          saveState(state);
+          addLove(15);
+          bounceHappy("🎉");
+          setSpeech("叮咚！25 分钟专注完成啦👏 笑笑主人超厉害！快放下书喝口温水、活动一下脖子休息 5 分钟吧💧");
+        }
+      }, 1000);
+    });
+
+    document.getElementById("pomoReset").addEventListener("click", () => {
+      if (pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; }
+      pomoSeconds = 25 * 60;
+      renderPomo();
+      document.getElementById("pomoStart").textContent = "开始陪学";
+      document.getElementById("pomoStatus").textContent = "专注 25 分钟，otto 乖乖守着你";
     });
 
     let noteIdx = 0;

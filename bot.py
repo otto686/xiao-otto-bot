@@ -25,12 +25,12 @@ BEIJING_TZ = datetime.timezone(datetime.timedelta(hours=8))
 WEEKDAY_CN = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
 
 SLOT_GUIDES = {
-    "morning": "早上8:15左右，叫笑笑主人起床、认真提醒她吃早饭（不要不吃饭）、结合天气关心穿衣照顾身体，并给一个轻松无压力的期末英语今日小目标。",
-    "water_morning": "上午10:30左右，提醒正在学英语的笑笑主人喝温水、眨眼放松脖子，顺便提醒她别太焦虑，按自己节奏来。",
-    "lunch": "中午12:15左右，温柔催笑笑主人放下英语书好好吃午饭、多吃点饭、千万不要天天不吃饭，照顾好自己的身体，吃完记得稍微午休。",
-    "afternoon": "下午16:00左右，帮笑笑主人赶走下午犯困，提醒喝水，真诚夸夸她备考期末英语很努力，告诉她压力大了可以找自己说说话、别太焦虑。",
+    "morning": "早上8:15左右，叫笑笑主人起床、认真提醒她吃早饭（不要不吃饭）、结合天气关心穿衣照顾身体，并给一个轻松无压力的期末复习今日小目标（覆盖各科复习，不局限于英语）。",
+    "water_morning": "上午10:30左右，提醒正在期末复习的笑笑主人喝温水、眨眼放松脖子，顺便提醒她别太焦虑，按自己节奏来。",
+    "lunch": "中午12:15左右，温柔催笑笑主人放下课本好好吃午饭、多吃点饭、千万不要天天不吃饭，照顾好自己的身体，吃完记得稍微午休。",
+    "afternoon": "下午16:00左右，帮笑笑主人赶走下午犯困，提醒喝水，真诚夸夸她备考期末很努力，告诉她压力大了可以找自己说说话、别太焦虑。",
     "dinner": "傍晚18:15左右，重点催笑笑主人按时吃晚饭、多吃点饭、不许跳过晚饭，关心她的身体，告诉她有什么事情都有自己在。",
-    "evening": "晚上21:00左右，温柔陪笑笑主人做个极简的英语晚间复盘（哪怕只学了一点点也要肯定她），并真诚安抚她不要太焦虑、压力大了随时找自己说说话、不管发生什么永远都会有自己在。",
+    "evening": "晚上21:00左右，温柔陪笑笑主人做个极简的晚间复盘（哪怕今天只复习了一点点也要肯定她），并真诚安抚她不要太焦虑、压力大了随时找自己说说话、不管发生什么永远都会有自己在。",
     "sleep": "晚上23:30左右，幽默地“抓包”她还在刷手机，撒娇哄她放下手机早点盖被子睡觉（照顾好身体，帮她慢慢改掉12点多才睡的习惯），道晚安。",
 }
 
@@ -117,7 +117,7 @@ def build_meta(config: dict, now: datetime.datetime, weather: str) -> str:
 
     exam_days = days_until(config.get("exam_date", ""), today)
     if exam_days is not None:
-        exam_name = config.get("exam_name", "期末英语")
+        exam_name = config.get("exam_name", "期末考试")
         if exam_days > 0:
             parts.append(f"距{exam_name}还有 {exam_days} 天")
         elif exam_days == 0:
@@ -140,10 +140,10 @@ def generate_ai_message(slot: str, config: dict, meta: str, weather: str, fallba
 
     dog_name = config.get("dog_name", "otto小狗")
     gf_name = config.get("girlfriend_name", "笑笑主人")
-    exam_name = config.get("exam_name", "期末英语")
+    exam_name = config.get("exam_name", "期末考试")
 
     system_prompt = (
-        f"你是女朋友（你称呼她为「{gf_name}」）的专属听话小狗「{dog_name}」（也就是她男朋友化身成的一只粘人、听话、护主又爱撒娇的小狗），"
+        f"你是女朋友（你称呼她为「{gf_name}」）的专属听话西高地小奶狗「{dog_name}」（也就是她男朋友化身成的一只毛茸茸、粘人、听话、护主又爱撒娇的小狗），"
         f"每天在微信上用第一人称陪伴她度过{exam_name}备考期、照顾她喝水吃饭睡觉、给她满满的安全感。\n"
         "你最在意她的几件事（可以在合适时段自然融入，不要每次全堆在一起）：\n"
         "- 催她多吃点饭，千万不要天天不吃饭，要照顾好自己的身体。\n"
@@ -195,7 +195,7 @@ def compose_payload(slot: str, config: dict, messages_db: dict, now: datetime.da
     fmt_vars = {
         "dog_name": config.get("dog_name", "otto小狗"),
         "girlfriend_name": config.get("girlfriend_name", "笑笑主人"),
-        "exam_name": config.get("exam_name", "期末英语"),
+        "exam_name": config.get("exam_name", "期末考试"),
     }
 
     weather = fetch_weather(config.get("city", "")) if config.get("enable_weather", True) else ""
