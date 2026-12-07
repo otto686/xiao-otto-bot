@@ -16,7 +16,6 @@
       --subtext: #7D6A5C;
       --accent: #FF7D6B;
       --accent-soft: #FFE6E1;
-      --sky: #EBF6FF;
       --shadow: 0 10px 26px rgba(120, 88, 64, 0.09);
     }
 
@@ -30,7 +29,17 @@
       background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
       display: flex;
       justify-content: center;
-      padding: 14px 14px 36px;
+      padding: 14px 14px 40px;
+    }
+
+    /* 全屏烟花/爱心特效画布 */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 999;
     }
 
     .app {
@@ -39,6 +48,8 @@
       display: flex;
       flex-direction: column;
       gap: 13px;
+      position: relative;
+      z-index: 1;
     }
 
     .header {
@@ -48,17 +59,8 @@
       padding: 2px 4px 0;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .brand-title {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-    }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand-title { font-size: 20px; font-weight: 800; letter-spacing: 0.4px; }
 
     .badge {
       font-size: 12px;
@@ -74,7 +76,7 @@
     }
 
     /* 自定义倒计时卡片 */
-    .countdown-card {
+    .card {
       background: var(--card);
       border-radius: 22px;
       padding: 13px 15px;
@@ -88,12 +90,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
-    .card-title {
-      font-size: 13.5px;
-      font-weight: 800;
-    }
+    .card-title { font-size: 13.5px; font-weight: 800; }
 
     .add-cd-btn {
       border: none;
@@ -106,11 +106,7 @@
       cursor: pointer;
     }
 
-    .cd-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .cd-list { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .cd-chip {
       display: inline-flex;
@@ -123,10 +119,7 @@
       font-size: 12.5px;
     }
 
-    .cd-days {
-      font-weight: 800;
-      color: #E05A47;
-    }
+    .cd-days { font-weight: 800; color: #E05A47; }
 
     .cd-del {
       border: none;
@@ -142,14 +135,11 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      padding-top: 4px;
+      padding-top: 6px;
       border-top: 1px dashed #F0DFD0;
     }
 
-    .cd-form-row {
-      display: flex;
-      gap: 8px;
-    }
+    .cd-form-row { display: flex; gap: 8px; }
 
     .input-box {
       flex: 1;
@@ -165,22 +155,21 @@
 
     .input-box:focus { border-color: var(--accent); }
 
-    /* 亲密度进度条 */
-    .love-bar-card {
-      background: var(--card);
-      border-radius: 18px;
-      padding: 11px 14px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .love-top {
+    /* 进阶式亲密度 & 阶梯奖励 */
+    .love-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .lv-tag {
+      font-size: 11px;
+      background: #FFF0F3;
+      color: #D94F70;
+      padding: 3px 9px;
+      border-radius: 999px;
       font-weight: 700;
     }
 
@@ -200,17 +189,35 @@
       transition: width 0.4s ease;
     }
 
-    .coupon-btn {
-      border: none;
-      background: linear-gradient(90deg, #FF9A8B, #FF6A88);
-      color: #fff;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
+    .tiers-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
     }
 
+    .tier-btn {
+      border: 1.5px solid #F0E0D4;
+      background: #FFFBF8;
+      border-radius: 12px;
+      padding: 6px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #9A8475;
+    }
+
+    .tier-btn.unlocked {
+      border-color: #FF8AA0;
+      background: linear-gradient(135deg, #FFF0F4 0%, #FFE6D9 100%);
+      color: #C93E5E;
+      box-shadow: 0 4px 10px rgba(255, 106, 136, 0.16);
+    }
+
+    .tier-icon { font-size: 16px; }
+    .tier-pts { font-size: 10.5px; font-weight: 800; margin-top: 2px; }
+    .tier-name { font-size: 10px; margin-top: 1px; }
+
+    /* 今日数据 */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -228,7 +235,7 @@
     .stat-num { font-size: 18px; font-weight: 800; }
     .stat-label { font-size: 11px; color: var(--subtext); margin-top: 2px; }
 
-    /* 主角西高地舞台 */
+    /* 主角西高地舞台 + 浪漫场景主题 */
     .stage-card {
       position: relative;
       background: var(--card);
@@ -239,6 +246,95 @@
       flex-direction: column;
       align-items: center;
       overflow: hidden;
+      transition: background 0.6s ease, color 0.4s ease;
+    }
+
+    .scene-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .stage-card > *:not(.scene-bg) {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 极光场景 */
+    .stage-card.scene-aurora {
+      background: linear-gradient(180deg, #0B132B 0%, #1C2541 55%, #163042 100%);
+      color: #F4F8FF;
+    }
+    .stage-card.scene-aurora .pet-hint { color: #B9D5EE; }
+    .stage-card.scene-aurora .pet-wrap { background: radial-gradient(circle at 50% 60%, rgba(114, 239, 221, 0.22) 0%, rgba(0,0,0,0) 72%); }
+
+    .aurora-ribbon {
+      position: absolute;
+      top: -20%;
+      left: -30%;
+      width: 160%;
+      height: 75%;
+      background: radial-gradient(ellipse at 30% 40%, rgba(64, 249, 155, 0.42), transparent 60%),
+                  radial-gradient(ellipse at 70% 35%, rgba(138, 92, 246, 0.38), transparent 60%),
+                  radial-gradient(ellipse at 50% 55%, rgba(56, 189, 248, 0.32), transparent 65%);
+      filter: blur(22px);
+      animation: auroraWave 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraWave {
+      0% { transform: translateX(-6%) rotate(-3deg) scaleY(0.95); opacity: 0.78; }
+      100% { transform: translateX(6%) rotate(3deg) scaleY(1.1); opacity: 1; }
+    }
+
+    /* 雪山场景 */
+    .stage-card.scene-snow {
+      background: linear-gradient(180deg, #274472 0%, #5885AF 45%, #E7F2F8 100%);
+      color: #FFFFFF;
+    }
+    .stage-card.scene-snow .pet-hint { color: #3A5673; }
+    .stage-card.scene-snow .pet-wrap { background: radial-gradient(circle at 50% 60%, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 70%); }
+
+    /* 海边日落场景 */
+    .stage-card.scene-sunset {
+      background: linear-gradient(180deg, #523A78 0%, #C86D8A 38%, #FF9F7A 72%, #FFD6A5 100%);
+      color: #FFFDF9;
+    }
+    .stage-card.scene-sunset .pet-hint { color: #6E3F3B; }
+    .stage-card.scene-sunset .pet-wrap { background: radial-gradient(circle at 50% 60%, rgba(255, 224, 178, 0.45) 0%, rgba(255,255,255,0) 72%); }
+
+    /* 樱花场景 */
+    .stage-card.scene-sakura {
+      background: linear-gradient(180deg, #FFE5EC 0%, #FFF2F6 55%, #FFF9FB 100%);
+    }
+    .stage-card.scene-sakura .pet-wrap { background: radial-gradient(circle at 50% 60%, rgba(255, 182, 193, 0.35) 0%, rgba(255,255,255,0) 70%); }
+
+    .scene-pills {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 10px;
+      width: 100%;
+    }
+
+    .scene-pill {
+      border: none;
+      background: rgba(255, 255, 255, 0.78);
+      color: #4A382C;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: all 0.2s;
+    }
+
+    .scene-pill.active {
+      background: #262626;
+      color: #FFFFFF;
     }
 
     .speech-bubble {
@@ -317,8 +413,13 @@
       animation: wag 0.45s ease-in-out infinite alternate;
     }
 
+    .butt-tail {
+      transform-origin: 138px 115px;
+      animation: wag 0.35s ease-in-out infinite alternate;
+    }
+
     @keyframes wag {
-      from { transform: rotate(-10deg); }
+      from { transform: rotate(-11deg); }
       to { transform: rotate(15deg); }
     }
 
@@ -332,11 +433,7 @@
       50% { transform: rotate(-5deg) scaleY(1.08); }
     }
 
-    .pet-hint {
-      font-size: 12px;
-      color: var(--subtext);
-      margin-top: 2px;
-    }
+    .pet-hint { font-size: 12px; color: var(--subtext); margin-top: 2px; }
 
     .float-heart {
       position: absolute;
@@ -362,19 +459,43 @@
       border: 1.5px solid #262626;
       background: #FFFDFB;
       color: var(--ink);
-      font-size: 12px;
-      padding: 5px 11px;
+      font-size: 11.5px;
+      padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s;
       font-weight: 700;
     }
 
-    .pill.active {
-      background: #262626;
-      color: #fff;
+    .pill.active { background: #262626; color: #fff; }
+
+    /* 学累了放惊喜按钮栏 */
+    .surprise-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
+    .surprise-btn {
+      border: none;
+      border-radius: 18px;
+      padding: 11px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s;
+    }
+
+    .surprise-btn:active { transform: scale(0.95); }
+    .btn-firework { background: linear-gradient(135deg, #2D2A4A 0%, #4C3F78 100%); color: #FFE382; }
+    .btn-hearts { background: linear-gradient(135deg, #FF758C 0%, #FF7EB3 100%); color: #FFFFFF; }
+
+    /* 打卡操作 */
     .actions {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -417,23 +538,21 @@
     .action-title { font-size: 14px; font-weight: 700; }
     .action-sub { font-size: 11px; color: var(--subtext); margin-top: 2px; }
 
-    .tool-card {
-      background: var(--card);
-      border-radius: 22px;
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
+    /* 今日温柔足迹时间轴 */
+    .log-list {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
-    .tool-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .log-item {
+      font-size: 11.5px;
+      background: #FFF8F2;
+      border: 1px solid #F2DFCF;
+      color: #6E5645;
+      padding: 4px 9px;
+      border-radius: 999px;
     }
-
-    .tool-title { font-size: 14px; font-weight: 800; }
 
     .pomo-row {
       display: flex;
@@ -479,10 +598,40 @@
     .note-text { font-size: 13px; line-height: 1.55; color: #5C3D31; }
     .note-tag { font-size: 11px; font-weight: 700; color: #D95E7C; margin-bottom: 4px; }
     .footer-tip { text-align: center; font-size: 11px; color: #A58B78; }
+
+    /* 兑换券弹窗 */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 22, 18, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .coupon-modal {
+      width: 100%;
+      max-width: 340px;
+      background: linear-gradient(160deg, #FFFDF9 0%, #FFF0F3 100%);
+      border: 2.5px solid #262626;
+      border-radius: 26px;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .coupon-big-icon { font-size: 46px; }
+    .coupon-title { font-size: 19px; font-weight: 900; margin-top: 8px; color: #D44766; }
+    .coupon-desc { font-size: 13.5px; line-height: 1.65; color: #5A4136; margin: 10px 0 16px; }
+
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
+  <canvas id="fxCanvas"></canvas>
+
   <div class="app">
     <div class="header">
       <div class="brand">
@@ -492,8 +641,8 @@
       <span class="badge" id="topCountdownBadge">期末倒计时</span>
     </div>
 
-    <!-- 自定义多倒计时管理（笑笑主人可自由添加/删除） -->
-    <div class="countdown-card">
+    <!-- 自定义多倒计时管理 -->
+    <div class="card">
       <div class="card-top">
         <span class="card-title">📅 笑笑主人的自定义倒计时</span>
         <button class="add-cd-btn" id="toggleCdForm">+ 添加倒计时</button>
@@ -510,15 +659,16 @@
       </div>
     </div>
 
-    <!-- 亲密度 & 考完兑换券 -->
-    <div class="love-bar-card">
-      <div class="love-top">
-        <span>💖 亲密度：<span id="loveVal">0</span>/100</span>
-        <button class="coupon-btn hidden" id="couponBtn">🎁 领兑换券</button>
+    <!-- 进阶式亲密度 & 100/200/300/500 阶梯奖励券 -->
+    <div class="card">
+      <div class="love-meta">
+        <span>💖 亲密度：<span id="loveVal">0</span> 分</span>
+        <span class="lv-tag" id="lvTag">Lv.1 刚认识的小奶狗</span>
       </div>
       <div class="love-track">
         <div class="love-fill" id="loveFill"></div>
       </div>
+      <div class="tiers-row" id="tiersRow"></div>
     </div>
 
     <div class="stats-row">
@@ -536,134 +686,159 @@
       </div>
     </div>
 
-    <!-- 主角：粗黑手绘线条风西高地 otto小狗 -->
-    <div class="stage-card">
+    <!-- 主角：粗黑手绘线条风西高地 otto小狗（多姿势 + 浪漫场景！） -->
+    <div class="stage-card" id="stageCard">
+      <div class="scene-bg" id="sceneBg"></div>
+
+      <div class="scene-pills">
+        <button class="scene-pill active" data-scene="cozy">☀️ 奶油窝</button>
+        <button class="scene-pill" data-scene="aurora">🌌 看极光</button>
+        <button class="scene-pill" data-scene="snow">🏔️ 看雪山</button>
+        <button class="scene-pill" data-scene="sunset">🌅 海边日落</button>
+        <button class="scene-pill" data-scene="sakura">🌸 樱花雨</button>
+      </div>
+
       <div class="speech-bubble" id="speech">
         汪！笑笑主人来啦～我是你的线条西高地 otto小狗🐾 今天也要多吃点饭、照顾好自己的身体，不要太焦虑哦，有什么事情都有我呢！
       </div>
 
       <div class="pet-wrap" id="petWrap" title="点我摸摸头">
         <svg class="pet-svg" viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg">
-          <!-- ========== 姿势 1：坐姿手绘粗黑线条西高地（平时 / 催喝水 / 陪复习 / 叼骨头催吃饭） ========== -->
+          <!-- ===== 姿势 1：坐姿（卖萌 / 叼骨头 / 喝水 / 陪复习 / 歪头问号） ===== -->
           <g id="poseSit">
-            <!-- 摇摆小尾巴（手绘粗黑断线） -->
             <g class="doodle-tail">
               <path d="M148 164 C166 156 175 138 172 118 C168 128 160 144 146 152 Z" fill="#FFFFFF" />
               <path d="M150 163 C166 155 174 139 172 120" fill="none" stroke="#181818" stroke-width="4.8" stroke-linecap="round" />
               <path d="M167 125 C163 136 156 146 148 152" fill="none" stroke="#181818" stroke-width="4.4" stroke-linecap="round" />
             </g>
 
-            <!-- 身体底色 + 淡灰内部阴影 -->
             <path d="M74 126 C64 144 58 164 60 176 C62 184 82 186 106 186 C132 186 150 184 154 174 C156 160 148 140 138 124 Z" fill="#FFFFFF" />
             <path d="M67 174 C76 178 134 178 147 173" fill="none" stroke="#E8EBEE" stroke-width="7" stroke-linecap="round" />
 
-            <!-- 身体手绘粗黑线条（带可爱小断口） -->
             <path d="M74 130 C64 146 59 164 61 176 C62 183 72 185 82 184" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round" />
             <path d="M90 185 L122 185" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round" />
             <path d="M132 184 C144 185 152 182 153 173 C154 160 147 142 138 128" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round" />
-            <!-- 坐姿前腿小爪线条 -->
             <path d="M84 156 C82 167 83 178 86 184" fill="none" stroke="#181818" stroke-width="4.5" stroke-linecap="round" />
             <path d="M126 156 C128 167 127 178 124 184" fill="none" stroke="#181818" stroke-width="4.5" stroke-linecap="round" />
             <path d="M96 174 Q105 179 114 174" fill="none" stroke="#181818" stroke-width="4" stroke-linecap="round" />
 
-            <!-- 脑袋底色（炸毛西高地轮廓） -->
-            <path d="M76 58 L67 42 C65 38 72 34 80 42 L91 50 C99 47 111 47 119 50 L132 40 C138 35 145 39 143 46 L138 62 C146 70 150 82 146 95 C152 103 148 117 136 123 C124 131 92 132 76 124 C60 119 54 104 60 92 C56 80 62 66 76 58 Z" fill="#FFFFFF" />
+            <!-- 脑袋组（支持歪头角度） -->
+            <g id="sitHeadGroup">
+              <path d="M76 58 L67 42 C65 38 72 34 80 42 L91 50 C99 47 111 47 119 50 L132 40 C138 35 145 39 143 46 L138 62 C146 70 150 82 146 95 C152 103 148 117 136 123 C124 131 92 132 76 124 C60 119 54 104 60 92 C56 80 62 66 76 58 Z" fill="#FFFFFF" />
+              <path d="M68 113 C80 124 126 124 139 112" fill="none" stroke="#EAECEF" stroke-width="6" stroke-linecap="round" />
+              <path d="M73 56 L70 45 L80 51 Z" fill="#F8C2CC" />
+              <path d="M135 58 L139 45 L128 51 Z" fill="#F8C2CC" />
 
-            <!-- 淡灰内部脸部阴影 -->
-            <path d="M68 113 C80 124 126 124 139 112" fill="none" stroke="#EAECEF" stroke-width="6" stroke-linecap="round" />
+              <path d="M69 62 L66 44 C66 39 72 38 78 44 L89 52" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M96 50 Q105 47 114 50" fill="none" stroke="#181818" stroke-width="4.8" stroke-linecap="round" />
+              <path d="M121 51 L133 41 C138 37 143 40 142 47 L138 61" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M144 68 L149 71" fill="none" stroke="#181818" stroke-width="4.4" stroke-linecap="round" />
+              <path d="M147 79 C150 86 148 93 144 97 C150 104 146 116 135 122" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round" />
+              <path d="M64 70 L59 73" fill="none" stroke="#181818" stroke-width="4.4" stroke-linecap="round" />
+              <path d="M61 81 L57 84" fill="none" stroke="#181818" stroke-width="4.4" stroke-linecap="round" />
+              <path d="M62 93 C53 102 57 118 71 124" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round" />
+              <path d="M79 126 C95 131 116 130 129 125" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round" />
 
-            <!-- 粉嫩小耳朵内部 -->
-            <path d="M73 56 L70 45 L80 51 Z" fill="#F8C2CC" />
-            <path d="M135 58 L139 45 L128 51 Z" fill="#F8C2CC" />
+              <g id="eyesSitNormal">
+                <ellipse cx="90" cy="83" rx="4.2" ry="7.2" fill="#181818" />
+                <ellipse cx="114" cy="83" rx="4.2" ry="7.2" fill="#181818" />
+              </g>
+              <g id="eyesSitHappy" class="hidden">
+                <path d="M84 84 Q90 77 96 84" fill="none" stroke="#181818" stroke-width="4.2" stroke-linecap="round" />
+                <path d="M108 84 Q114 77 120 84" fill="none" stroke="#181818" stroke-width="4.2" stroke-linecap="round" />
+              </g>
 
-            <!-- 脑袋粗黑手绘炸毛轮廓（模仿参考图断线+小毛刺） -->
-            <!-- 左耳 + 头顶 -->
-            <path d="M69 62 L66 44 C66 39 72 38 78 44 L89 52" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M96 50 Q105 47 114 50" fill="none" stroke="#181818" stroke-width="4.8" stroke-linecap="round" />
-            <!-- 右耳 -->
-            <path d="M121 51 L133 41 C138 37 143 40 142 47 L138 61" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-            <!-- 右腮炸毛小短线 -->
-            <path d="M144 68 L149 71" fill="none" stroke="#181818" stroke-width="4.4" stroke-linecap="round" />
-            <path d="M147 79 C150 86 148 93 144 97 C150 104 146 116 135 122" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round" />
-            <!-- 左腮炸毛小短线 -->
-            <path d="M64 70 L59 73" fill="none" stroke="#181818" stroke-width="4.4" stroke-linecap="round" />
-            <path d="M61 81 L57 84" fill="none" stroke="#181818" stroke-width="4.4" stroke-linecap="round" />
-            <path d="M62 93 C53 102 57 118 71 124" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round" />
-            <!-- 下巴 -->
-            <path d="M79 126 C95 131 116 130 129 125" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round" />
+              <ellipse cx="99" cy="100" rx="8.5" ry="5.5" fill="#181818" />
 
-            <!-- 可爱竖椭圆小黑豆眼 -->
-            <g id="eyesSitNormal">
-              <ellipse cx="90" cy="83" rx="4.2" ry="7.2" fill="#181818" />
-              <ellipse cx="114" cy="83" rx="4.2" ry="7.2" fill="#181818" />
+              <g class="doodle-tongue" id="sitTongue">
+                <path d="M108 103 C121 98 131 108 124 120 C118 128 106 125 106 114 Z" fill="#EF8585" stroke="#181818" stroke-width="3.6" stroke-linejoin="round" />
+                <path d="M115 107 C116 113 114 118 111 121" fill="none" stroke="#D15F5F" stroke-width="2.6" stroke-linecap="round" />
+              </g>
+
+              <!-- 道具：大骨头 -->
+              <g id="propBone" class="hidden">
+                <path d="M71 126 C64 122 60 128 65 134 C60 140 65 147 73 142 L131 142 C139 147 145 140 139 134 C144 128 139 122 132 126 Z"
+                      fill="#FFF7EB" stroke="#181818" stroke-width="4.6" stroke-linejoin="round" />
+              </g>
+
+              <!-- 道具：问号 ?（参考图中左同款！） -->
+              <g id="propQuestion" class="hidden">
+                <path d="M158 55 C158 43 176 43 176 54 C176 62 167 64 167 72" fill="none" stroke="#181818" stroke-width="5.2" stroke-linecap="round" />
+                <circle cx="167" cy="83" r="3.4" fill="#181818" />
+              </g>
+
+              <!-- 道具：眼镜 + 书 -->
+              <g id="propStudy" class="hidden">
+                <circle cx="90" cy="83" r="11" fill="rgba(255,255,255,0.25)" stroke="#181818" stroke-width="3.6" />
+                <circle cx="114" cy="83" r="11" fill="rgba(255,255,255,0.25)" stroke="#181818" stroke-width="3.6" />
+                <line x1="101" y1="83" x2="103" y2="83" stroke="#181818" stroke-width="3.6" />
+                <rect x="148" y="138" width="32" height="26" rx="5" fill="#B7F0D3" stroke="#181818" stroke-width="4" />
+                <line x1="155" y1="147" x2="173" y2="147" stroke="#181818" stroke-width="3" stroke-linecap="round" />
+                <line x1="155" y1="155" x2="169" y2="155" stroke="#181818" stroke-width="3" stroke-linecap="round" />
+              </g>
             </g>
-            <g id="eyesSitHappy" class="hidden">
-              <path d="M84 84 Q90 77 96 84" fill="none" stroke="#181818" stroke-width="4.2" stroke-linecap="round" />
-              <path d="M108 84 Q114 77 120 84" fill="none" stroke="#181818" stroke-width="4.2" stroke-linecap="round" />
-            </g>
 
-            <!-- 粗黑小椭圆鼻子 -->
-            <ellipse cx="99" cy="100" rx="8.5" ry="5.5" fill="#181818" />
-
-            <!-- 标志性歪嘴小粉舌头（平时/喝水/学习显示） -->
-            <g class="doodle-tongue" id="sitTongue">
-              <path d="M108 103 C121 98 131 108 124 120 C118 128 106 125 106 114 Z" fill="#EF8585" stroke="#181818" stroke-width="3.6" stroke-linejoin="round" />
-              <path d="M115 107 C116 113 114 118 111 121" fill="none" stroke="#D15F5F" stroke-width="2.6" stroke-linecap="round" />
-            </g>
-
-            <!-- 道具：催吃饭叼着的大骨头（参考图右下同款！） -->
-            <g id="propBone" class="hidden">
-              <path d="M71 126 C64 122 60 128 65 134 C60 140 65 147 73 142 L131 142 C139 147 145 140 139 134 C144 128 139 122 132 126 Z"
-                    fill="#FFF7EB" stroke="#181818" stroke-width="4.6" stroke-linejoin="round" />
-            </g>
-
-            <!-- 道具：催喝水手绘小水杯 -->
+            <!-- 道具：水杯 -->
             <g id="propWater" class="hidden">
               <rect x="150" y="128" width="26" height="32" rx="6" fill="#BCE3FF" stroke="#181818" stroke-width="4.2" />
               <path d="M176 136 Q185 136 185 144 Q185 152 176 152" fill="none" stroke="#181818" stroke-width="4" stroke-linecap="round" />
               <path d="M158 120 Q160 113 162 120" fill="none" stroke="#6BB6F0" stroke-width="3" stroke-linecap="round" />
               <path d="M167 118 Q169 111 171 118" fill="none" stroke="#6BB6F0" stroke-width="3" stroke-linecap="round" />
             </g>
-
-            <!-- 道具：陪复习手绘圆框眼镜 + 小本子 -->
-            <g id="propStudy" class="hidden">
-              <circle cx="90" cy="83" r="11" fill="rgba(255,255,255,0.25)" stroke="#181818" stroke-width="3.6" />
-              <circle cx="114" cy="83" r="11" fill="rgba(255,255,255,0.25)" stroke="#181818" stroke-width="3.6" />
-              <line x1="101" y1="83" x2="103" y2="83" stroke="#181818" stroke-width="3.6" />
-              <rect x="148" y="138" width="32" height="26" rx="5" fill="#B7F0D3" stroke="#181818" stroke-width="4" />
-              <line x1="155" y1="147" x2="173" y2="147" stroke="#181818" stroke-width="3" stroke-linecap="round" />
-              <line x1="155" y1="155" x2="169" y2="155" stroke="#181818" stroke-width="3" stroke-linecap="round" />
-            </g>
           </g>
 
-          <!-- ========== 姿势 2：趴着伸懒腰/哄睡觉西高地（参考图左上同款！） ========== -->
+          <!-- ===== 姿势 2：撅屁股摇尾巴（参考图左下超萌同款！） ===== -->
+          <g id="poseButt" class="hidden">
+            <!-- 摇摆动态短线 -->
+            <path d="M114 78 C110 88 110 98 113 106" fill="none" stroke="#181818" stroke-width="3.6" stroke-linecap="round" />
+            <path d="M154 84 C158 92 160 100 158 108" fill="none" stroke="#181818" stroke-width="3.6" stroke-linecap="round" />
+
+            <!-- 翘起来摇晃的小尾巴 -->
+            <g class="butt-tail">
+              <path d="M132 118 C132 96 126 78 134 72 C142 74 146 98 144 118 Z" fill="#FFFFFF" />
+              <path d="M132 116 C132 96 128 79 133 72" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round" />
+              <path d="M140 78 C144 92 145 106 144 118" fill="none" stroke="#181818" stroke-width="4.8" stroke-linecap="round" />
+            </g>
+
+            <!-- 回头看的小脑袋（在左侧） -->
+            <path d="M52 118 C46 106 54 94 64 98 L72 102 C80 98 92 98 98 102 L106 96 C112 96 114 106 110 116 C112 132 104 152 84 158 C64 162 46 150 48 134 C46 126 48 122 52 118 Z" fill="#FFFFFF" />
+            <path d="M56 114 L54 102 C54 98 60 98 66 103 L74 108" fill="none" stroke="#181818" stroke-width="4.8" stroke-linecap="round" />
+            <path d="M84 106 Q92 104 98 108 L106 101 C111 98 114 103 112 110" fill="none" stroke="#181818" stroke-width="4.8" stroke-linecap="round" />
+            <path d="M52 126 C44 136 48 152 64 158 C78 162 96 158 104 148" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round" />
+            <path d="M58 110 L57 103 L64 107 Z" fill="#F8C2CC" />
+            <path d="M106 110 L108 103 L100 107 Z" fill="#F8C2CC" />
+            <ellipse cx="70" cy="126" rx="4" ry="6.5" fill="#181818" />
+            <ellipse cx="90" cy="126" rx="4" ry="6.5" fill="#181818" />
+            <ellipse cx="74" cy="141" rx="7.5" ry="5" fill="#181818" />
+            <path d="M54 140 C48 148 54 159 64 156 C69 152 68 142 60 139 Z" fill="#EF8585" stroke="#181818" stroke-width="3.6" />
+
+            <!-- 圆滚滚撅起来的大白屁股（在右侧！） -->
+            <path d="M98 122 C112 108 150 106 168 124 C180 136 182 162 178 178 C176 184 160 185 154 176 L150 162 L134 162 L130 178 C126 185 108 184 106 174 C104 162 94 142 98 122 Z" fill="#FFFFFF" />
+            <path d="M162 128 C172 142 172 166 164 176" fill="none" stroke="#E8EBEE" stroke-width="8" stroke-linecap="round" />
+            <path d="M104 120 C118 110 148 108 164 122 C178 135 182 158 178 176 C176 184 162 185 156 178 L152 166" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round" />
+            <path d="M148 164 L132 164 L129 178 C126 184 110 184 108 174 L106 154" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round" />
+            <!-- 灵魂小菊花 × -->
+            <path d="M142 132 L150 140 M150 132 L142 140" fill="none" stroke="#181818" stroke-width="4" stroke-linecap="round" />
+          </g>
+
+          <!-- ===== 姿势 3：趴着伸懒腰哄睡（参考图左上同款！） ===== -->
           <g id="poseSleep" class="hidden">
-            <!-- 伸展的后腿与身体底色 -->
             <path d="M36 122 C24 128 24 142 38 144 C56 150 84 156 112 162 C136 168 158 164 166 150 C176 144 176 130 162 126 C158 112 146 98 128 96 L124 80 C120 74 112 78 108 86 L92 84 C84 78 78 82 78 90 L76 102 C64 96 52 100 48 110 C42 114 38 118 36 122 Z" fill="#FFFFFF" />
             <path d="M46 138 C76 146 114 156 148 156" fill="none" stroke="#EAECEF" stroke-width="7" stroke-linecap="round" />
-
-            <!-- 翘起的小尾巴 -->
             <path d="M56 106 L52 88 C52 82 59 83 62 90 L66 104" fill="none" stroke="#181818" stroke-width="4.8" stroke-linecap="round" />
-            <!-- 伸直的后腿 -->
             <path d="M48 112 C32 118 24 128 28 136 C33 144 48 144 64 146" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round" />
-            <!-- 肚子与前爪 -->
             <path d="M74 148 C96 154 116 164 136 165 C144 165 148 159 144 153" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round" />
             <path d="M150 154 C166 156 176 149 174 140 C172 134 164 132 156 134" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round" />
-            <!-- 脑袋轮廓 + 两只尖耳 -->
             <path d="M84 100 L82 84 C82 78 89 78 95 84 L104 90" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round" />
             <path d="M112 90 L122 80 C127 76 133 80 132 87 L130 98" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round" />
             <path d="M136 102 C148 108 154 122 146 135" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round" />
             <path d="M86 122 C88 136 100 146 116 146" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round" />
-            <!-- 粉耳朵内侧 -->
             <path d="M87 96 L86 86 L94 92 Z" fill="#F8C2CC" />
             <path d="M126 95 L128 84 L119 90 Z" fill="#F8C2CC" />
-            <!-- 闭眼睡觉 -->
             <path d="M104 112 Q110 107 116 112" fill="none" stroke="#181818" stroke-width="4" stroke-linecap="round" />
             <path d="M124 113 Q130 108 136 113" fill="none" stroke="#181818" stroke-width="4" stroke-linecap="round" />
-            <!-- 黑鼻子 + 小粉舌头 -->
             <ellipse cx="122" cy="126" rx="7" ry="4.5" fill="#181818" />
             <path d="M108 128 C118 124 126 134 119 144 C112 148 104 142 106 133 Z" fill="#EF8585" stroke="#181818" stroke-width="3.5" />
-            <!-- Zzz -->
             <text x="156" y="88" font-size="18" font-weight="900" fill="#6F7EC2">Z</text>
             <text x="172" y="74" font-size="14" font-weight="900" fill="#8E9CD8">z</text>
             <text x="184" y="64" font-size="10" font-weight="900" fill="#B0BCEB">z</text>
@@ -671,15 +846,22 @@
         </svg>
       </div>
 
-      <div class="pet-hint">👆 点一下摸摸线条西高地 otto小狗的脑袋</div>
+      <div class="pet-hint">👆 点一下摸摸 otto小狗，试试下面各种姿势！</div>
 
       <div class="mood-pills">
         <button class="pill active" data-mode="default">🐾 卖萌</button>
-        <button class="pill" data-mode="eat">🦴 催吃饭</button>
-        <button class="pill" data-mode="water">💧 催喝水</button>
+        <button class="pill" data-mode="eat">🦴 叼骨头</button>
+        <button class="pill" data-mode="curious">❓ 歪头</button>
+        <button class="pill" data-mode="butt">🍑 撅屁股</button>
         <button class="pill" data-mode="study">📖 陪复习</button>
         <button class="pill" data-mode="sleep">🌙 趴着哄睡</button>
       </div>
+    </div>
+
+    <!-- 学累了随时放个大惊喜！ -->
+    <div class="surprise-row">
+      <button class="surprise-btn btn-firework" id="btnFirework">🎆 学累了放烟花</button>
+      <button class="surprise-btn btn-hearts" id="btnHeartRain">💖 召唤满屏爱心</button>
     </div>
 
     <div class="actions">
@@ -687,7 +869,7 @@
         <div class="action-icon bg-eat">🍚</div>
         <div>
           <div class="action-title">我吃饭啦</div>
-          <div class="action-sub">亲密度 +8</div>
+          <div class="action-sub">亲密度 +10</div>
         </div>
       </button>
 
@@ -703,7 +885,7 @@
         <div class="action-icon bg-study">📖</div>
         <div>
           <div class="action-title">学习打卡</div>
-          <div class="action-sub">亲密度 +10</div>
+          <div class="action-sub">亲密度 +15</div>
         </div>
       </button>
 
@@ -716,11 +898,21 @@
       </button>
     </div>
 
-    <!-- 迷你 25 分钟陪学番茄钟 -->
-    <div class="tool-card">
-      <div class="tool-header">
-        <span class="tool-title">🍅 陪学习番茄钟</span>
-        <span style="font-size:11.5px;color:var(--subtext);" id="pomoStatus">专注 25 分钟，otto 乖乖守着你</span>
+    <!-- 今日温柔足迹（只记录时间，不限制、无压力） -->
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">📝 今日温柔足迹（不限时间，按自己节奏来）</span>
+      </div>
+      <div class="log-list" id="logList">
+        <span style="font-size:12px;color:#9A8270;">今天还没打卡呢，按自己的节奏慢慢来，otto 一直陪着你🐾</span>
+      </div>
+    </div>
+
+    <!-- 25 分钟陪学番茄钟 -->
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">🍅 陪学习番茄钟</span>
+        <span style="font-size:11.5px;color:var(--subtext);" id="pomoStatus">专注 25 分钟，完成自动放烟花！</span>
       </div>
       <div class="pomo-row">
         <div class="pomo-time" id="pomoTime">25:00</div>
@@ -732,9 +924,9 @@
     </div>
 
     <!-- 焦虑粉碎机 -->
-    <div class="tool-card">
-      <div class="tool-header">
-        <span class="tool-title">🗑️ 焦虑粉碎机（交给 otto 吃掉）</span>
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">🗑️ 焦虑粉碎机（交给 otto 吃掉）</span>
       </div>
       <div class="worry-row">
         <input class="input-box" id="worryInput" type="text" placeholder="写下今天的小烦恼或压力..." maxlength="60" />
@@ -758,13 +950,30 @@
     </div>
   </div>
 
+  <!-- 进阶奖励兑换券弹窗 -->
+  <div class="modal-mask hidden" id="couponModal">
+    <div class="coupon-modal">
+      <div class="coupon-big-icon" id="modalIcon">🧋</div>
+      <div class="coupon-title" id="modalTitle">奶茶兑换券</div>
+      <div class="coupon-desc" id="modalDesc"></div>
+      <button class="btn-sm btn-primary" id="closeModalBtn" style="width:100%;padding:10px;">收好这张兑换券 ✨</button>
+    </div>
+  </div>
+
   <script>
-    const TODAY_KEY = "otto_westie_v2_" + new Date().toISOString().slice(0, 10);
-    const LOVE_KEY = "otto_westie_love_v2";
+    const TODAY_KEY = "otto_westie_v3_" + new Date().toISOString().slice(0, 10);
+    const LOVE_KEY = "otto_westie_love_v3";
     const CD_KEY = "otto_westie_countdowns_v2";
 
     const DEFAULT_COUNTDOWNS = [
       { id: "exam_default", name: "期末考试", date: "2027-01-15" }
+    ];
+
+    const REWARD_TIERS = [
+      { pts: 100, icon: "🧋", short: "奶茶券", title: "100分 · 专属奶茶券", desc: "恭喜笑笑主人亲密度达到 100 分！凭截图找 otto小狗 兑换【任意想喝的超好喝奶茶一杯】（加满小料！）💌" },
+      { pts: 200, icon: "🍲", short: "大餐券", title: "200分 · 考完大餐券", desc: "亲密度突破 200 分啦！凭截图找 otto小狗 兑换【考完期末一顿想吃的大餐】（火锅/烤肉/日料随笑笑主人挑！）🎉" },
+      { pts: 300, icon: "🎬", short: "约会券", title: "300分 · 专属约会日", desc: "亲密度高达 300 分！解锁【一整天专属约会券】：看想看的电影、逛想逛的街、拍好多好看的照片，全程 otto 安排！✨" },
+      { pts: 500, icon: "👑", short: "心愿卡", title: "500分 · 满级无条件心愿卡", desc: "哇！笑笑主人已达成 500 分满级宠爱！解锁【无条件心愿卡一张】：不管什么愿望，otto小狗 都会全力满足你，永远爱你！💖" }
     ];
 
     const PET_LINES = [
@@ -778,6 +987,8 @@
     const MODE_LINES = {
       default: "汪！线条西高地 otto小狗随时待命🐾 笑笑主人今天开心吗？记得好好吃饭喝水呀！",
       eat: "叼着大骨头来盯你干饭咯🦴 笑笑主人要多吃点饭，千万不要天天不吃饭！照顾好自己的身体，小狗才会放心呀～",
+      curious: "歪头问号❓ 笑笑主人现在在干嘛呀？是不是又偷偷看手机或者发呆啦？小狗好奇地看着你👀",
+      butt: "哼唧～给你看我圆滚滚的小屁股🍑 摇尾巴撒个娇！笑笑主人别绷着神经啦，笑一笑嘛～",
       water: "叼着温水杯跑过来啦💧 笑笑主人快喝两大口水，顺便眨眨眼睛休息一下！",
       study: "戴上小眼镜陪你期末复习啦📖 Every little step counts! 别焦虑，每天搞定一点点就超棒！",
       sleep: "👀 趴好等你睡觉啦！放下手机别玩咯，快盖好被子早点休息，otto小狗陪你做美梦🌙"
@@ -803,6 +1014,158 @@
       "等你考完期末，咱们一起去吃好多好多好吃的，把这段时间辛苦的份全补回来！"
     ];
 
+    // ========== 全屏烟花 & 满屏爱心特效引擎 ==========
+    const canvas = document.getElementById("fxCanvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let animId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth * window.devicePixelRatio;
+      canvas.height = window.innerHeight * window.devicePixelRatio;
+      ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function startFxLoop() {
+      if (animId) return;
+      function loop() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          if (p.type === "spark") {
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.font = `${p.size}px sans-serif`;
+            ctx.fillText(p.emoji, p.x, p.y);
+          }
+          ctx.restore();
+        }
+        if (particles.length > 0) {
+          animId = requestAnimationFrame(loop);
+        } else {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          animId = null;
+        }
+      }
+      animId = requestAnimationFrame(loop);
+    }
+
+    function launchFireworks(bursts = 4) {
+      const colors = ["#FF6B6B", "#FFD93D", "#6BCB77", "#4D96FF", "#FF85C0", "#FFA94D"];
+      for (let b = 0; b < bursts; b++) {
+        setTimeout(() => {
+          const cx = window.innerWidth * (0.2 + Math.random() * 0.6);
+          const cy = window.innerHeight * (0.18 + Math.random() * 0.35);
+          for (let i = 0; i < 42; i++) {
+            const angle = (Math.PI * 2 * i) / 42 + Math.random() * 0.15;
+            const speed = 2.2 + Math.random() * 4.5;
+            particles.push({
+              type: "spark",
+              x: cx, y: cy,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              gravity: 0.06,
+              size: 2.5 + Math.random() * 2.5,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              alpha: 1,
+              decay: 0.014 + Math.random() * 0.01
+            });
+          }
+          startFxLoop();
+        }, b * 280);
+      }
+    }
+
+    function launchHeartRain() {
+      const emojis = ["💖", "💗", "💓", "❤️", "🧡", "💛", "🐾", "✨"];
+      for (let i = 0; i < 36; i++) {
+        setTimeout(() => {
+          particles.push({
+            type: "emoji",
+            emoji: emojis[Math.floor(Math.random() * emojis.length)],
+            x: Math.random() * window.innerWidth,
+            y: -20 - Math.random() * 40,
+            vx: (Math.random() - 0.5) * 1.6,
+            vy: 2.4 + Math.random() * 2.6,
+            gravity: 0.02,
+            size: 18 + Math.random() * 14,
+            alpha: 1,
+            decay: 0.006 + Math.random() * 0.004
+          });
+          startFxLoop();
+        }, i * 45);
+      }
+    }
+
+    function launchAmbientRain(emojis, count = 28) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          particles.push({
+            type: "emoji",
+            emoji: emojis[Math.floor(Math.random() * emojis.length)],
+            x: Math.random() * window.innerWidth,
+            y: -20 - Math.random() * 30,
+            vx: (Math.random() - 0.5) * 1.4,
+            vy: 1.5 + Math.random() * 1.8,
+            gravity: 0.008,
+            size: 14 + Math.random() * 12,
+            alpha: 0.95,
+            decay: 0.005 + Math.random() * 0.003
+          });
+          startFxLoop();
+        }, i * 70);
+      }
+    }
+
+    // ========== 浪漫场景切换 ==========
+    const SCENE_LINES = {
+      cozy: "回到暖暖的奶油小窝啦☀️ 笑笑主人记得多喝温水、多吃点饭哦🐾",
+      aurora: "带笑笑主人一起看极光啦🌌 听说一起看过极光的人会永远幸福，不管发生什么，永远都会有我在！",
+      snow: "陪笑笑主人一起看日照金山和漫天雪花🏔️❄️ 大连冬天冷，要照顾好自己的身体呀～",
+      sunset: "一起吹吹海边晚风、看橘子海日落🌅 考完期末咱们就去海边慢慢散步，吃好多好吃的！",
+      sakura: "漫天樱花雨落下来啦🌸 笑笑主人复习累了就歇一歇，春天的花和好成绩都在路上等你呢！"
+    };
+
+    const SCENE_SVGS = {
+      cozy: "",
+      aurora: `<div class="aurora-ribbon"></div><svg width="100%" height="100%" viewBox="0 0 400 420" preserveAspectRatio="none" style="position:absolute;inset:0;opacity:0.85;"><circle cx="48" cy="42" r="1.6" fill="#FFF"/><circle cx="110" cy="28" r="2" fill="#FFF"/><circle cx="215" cy="36" r="1.5" fill="#FFF"/><circle cx="320" cy="48" r="2.2" fill="#FFF"/><circle cx="365" cy="95" r="1.6" fill="#FFF"/><circle cx="72" cy="98" r="1.4" fill="#FFF"/><path d="M0 420 L0 345 L70 305 L145 340 L230 290 L315 335 L400 300 L400 420 Z" fill="#0B132B" opacity="0.55"/></svg>`,
+      snow: `<svg width="100%" height="100%" viewBox="0 0 400 420" preserveAspectRatio="none" style="position:absolute;inset:0;"><path d="M0 420 L0 330 L95 220 L185 315 L285 195 L400 325 L400 420 Z" fill="#FFFFFF" opacity="0.52"/><path d="M95 220 L125 256 L108 250 L95 262 L82 250 L68 256 Z" fill="#FFE6D4" opacity="0.9"/><path d="M285 195 L322 240 L300 232 L285 246 L268 232 L248 242 Z" fill="#FFE6D4" opacity="0.95"/></svg>`,
+      sunset: `<svg width="100%" height="100%" viewBox="0 0 400 420" preserveAspectRatio="none" style="position:absolute;inset:0;"><circle cx="200" cy="245" r="56" fill="#FFF1C1" opacity="0.65"/><path d="M0 325 Q100 310 200 325 T400 325 L400 420 L0 420 Z" fill="#FF9E7D" opacity="0.35"/><path d="M0 355 Q100 342 200 355 T400 355 L400 420 L0 420 Z" fill="#E87A90" opacity="0.28"/></svg>`,
+      sakura: `<svg width="100%" height="100%" viewBox="0 0 400 420" preserveAspectRatio="none" style="position:absolute;inset:0;"><circle cx="42" cy="44" r="36" fill="#FFC2D4" opacity="0.35"/><circle cx="362" cy="52" r="44" fill="#FFB3C6" opacity="0.32"/></svg>`
+    };
+
+    function setScene(scene) {
+      const card = document.getElementById("stageCard");
+      card.classList.remove("scene-aurora", "scene-snow", "scene-sunset", "scene-sakura");
+      if (scene !== "cozy") card.classList.add("scene-" + scene);
+      document.getElementById("sceneBg").innerHTML = SCENE_SVGS[scene] || "";
+      document.querySelectorAll(".scene-pill").forEach((b) => b.classList.toggle("active", b.dataset.scene === scene));
+      setSpeech(SCENE_LINES[scene] || SCENE_LINES.cozy);
+      if (scene === "snow") launchAmbientRain(["❄️", "🌨️", "✨"], 26);
+      if (scene === "sakura") launchAmbientRain(["🌸", "💮", "✨"], 26);
+      if (scene === "aurora") launchAmbientRain(["✨", "⭐", "🌌"], 20);
+      if (scene === "sunset") launchAmbientRain(["✨", "🧡", "🌊"], 18);
+    }
+
+    document.querySelectorAll(".scene-pill").forEach((btn) => {
+      btn.addEventListener("click", () => setScene(btn.dataset.scene));
+    });
+
     // ========== 自定义倒计时模块 ==========
     function loadCountdowns() {
       try {
@@ -810,20 +1173,20 @@
         if (!raw) return [...DEFAULT_COUNTDOWNS];
         const parsed = JSON.parse(raw);
         return Array.isArray(parsed) ? parsed : [...DEFAULT_COUNTDOWNS];
-      } catch {
-        return [...DEFAULT_COUNTDOWNS];
-      }
+      } catch { return [...DEFAULT_COUNTDOWNS]; }
     }
 
-    function saveCountdowns(list) {
-      localStorage.setItem(CD_KEY, JSON.stringify(list));
-    }
+    function saveCountdowns(list) { localStorage.setItem(CD_KEY, JSON.stringify(list)); }
 
     function calcDaysDiff(dateStr) {
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       const target = new Date(dateStr + "T00:00:00");
       return Math.ceil((target - today) / 86400000);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
 
     let countdowns = loadCountdowns();
@@ -840,7 +1203,6 @@
         return;
       }
 
-      // 顶部显示最近一个未过期的倒计时
       const upcoming = countdowns.find((c) => calcDaysDiff(c.date) >= 0) || countdowns[0];
       const uDiff = calcDaysDiff(upcoming.date);
       if (uDiff > 0) topBadge.textContent = `距${upcoming.name} ${uDiff} 天`;
@@ -862,16 +1224,10 @@
       });
     }
 
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-    }
-
     document.getElementById("toggleCdForm").addEventListener("click", () => {
       const form = document.getElementById("cdForm");
       form.classList.toggle("hidden");
-      if (!form.classList.contains("hidden")) {
-        document.getElementById("cdNameInput").focus();
-      }
+      if (!form.classList.contains("hidden")) document.getElementById("cdNameInput").focus();
     });
 
     document.getElementById("saveCdBtn").addEventListener("click", () => {
@@ -893,24 +1249,79 @@
 
     renderCountdowns();
 
-    // ========== 打卡与亲密度 ==========
-    function loadState() {
-      try { return JSON.parse(localStorage.getItem(TODAY_KEY)) || { meal: 0, water: 0, study: 0 }; }
-      catch { return { meal: 0, water: 0, study: 0 }; }
+    // ========== 进阶式亲密度 & 阶梯奖励 ==========
+    function getLevelTitle(pts) {
+      if (pts >= 500) return "Lv.5 满级宠爱西高地 👑";
+      if (pts >= 300) return "Lv.4 专属守护小狗 ✨";
+      if (pts >= 200) return "Lv.3 贴心小棉袄 🍲";
+      if (pts >= 100) return "Lv.2 粘人跟屁虫 🧋";
+      return "Lv.1 刚认识的小奶狗 🐾";
     }
 
-    function loadLove() {
-      const v = parseInt(localStorage.getItem(LOVE_KEY) || "0", 10);
-      return isNaN(v) ? 0 : Math.min(100, Math.max(0, v));
+    function openCoupon(tier) {
+      document.getElementById("modalIcon").textContent = tier.icon;
+      document.getElementById("modalTitle").textContent = tier.title;
+      document.getElementById("modalDesc").textContent = tier.desc;
+      document.getElementById("couponModal").classList.remove("hidden");
+      launchFireworks(3);
     }
 
-    let love = loadLove();
-    function addLove(delta) {
-      love = Math.min(100, love + delta);
-      localStorage.setItem(LOVE_KEY, String(love));
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("couponModal").classList.add("hidden");
+    });
+
+    let love = parseInt(localStorage.getItem(LOVE_KEY) || "0", 10);
+    if (isNaN(love) || love < 0) love = 0;
+
+    function renderLove() {
       document.getElementById("loveVal").textContent = love;
-      document.getElementById("loveFill").style.width = love + "%";
-      document.getElementById("couponBtn").classList.toggle("hidden", love < 100);
+      document.getElementById("lvTag").textContent = getLevelTitle(love);
+      document.getElementById("loveFill").style.width = Math.min(100, (love / 500) * 100) + "%";
+
+      const row = document.getElementById("tiersRow");
+      row.innerHTML = "";
+      REWARD_TIERS.forEach((tier) => {
+        const unlocked = love >= tier.pts;
+        const btn = document.createElement("button");
+        btn.className = "tier-btn" + (unlocked ? " unlocked" : "");
+        btn.innerHTML = `<div class="tier-icon">${unlocked ? tier.icon : "🔒"}</div><div class="tier-pts">${tier.pts}分</div><div class="tier-name">${tier.short}</div>`;
+        btn.addEventListener("click", () => {
+          if (unlocked) {
+            openCoupon(tier);
+          } else {
+            setSpeech(`还差 ${tier.pts - love} 分就能解锁【${tier.short}】啦！多吃饭、多喝水、摸摸 otto小狗 就能攒亲密度哦🐾`);
+          }
+        });
+        row.appendChild(btn);
+      });
+    }
+
+    function addLove(delta) {
+      const prev = love;
+      love += delta;
+      localStorage.setItem(LOVE_KEY, String(love));
+      renderLove();
+      // 检查是否刚刚跨过某个阶梯奖励门槛
+      for (const tier of REWARD_TIERS) {
+        if (prev < tier.pts && love >= tier.pts) {
+          setTimeout(() => openCoupon(tier), 400);
+          break;
+        }
+      }
+    }
+
+    // ========== 今日打卡 & 温柔时间轴 ==========
+    function loadState() {
+      try {
+        const s = JSON.parse(localStorage.getItem(TODAY_KEY));
+        if (s && Array.isArray(s.logs)) return s;
+      } catch {}
+      return { meal: 0, water: 0, study: 0, logs: [] };
+    }
+
+    function nowTimeStr() {
+      const d = new Date();
+      return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
     }
 
     function saveState(s) {
@@ -918,6 +1329,12 @@
       document.getElementById("mealCount").textContent = s.meal;
       document.getElementById("waterCount").textContent = s.water;
       document.getElementById("studyCount").textContent = s.study;
+      const logEl = document.getElementById("logList");
+      if (!s.logs || s.logs.length === 0) {
+        logEl.innerHTML = '<span style="font-size:12px;color:#9A8270;">今天还没打卡呢，按自己的节奏慢慢来，otto 一直陪着你🐾</span>';
+      } else {
+        logEl.innerHTML = s.logs.slice(-12).map((l) => `<span class="log-item">${escapeHtml(l)}</span>`).join("");
+      }
     }
 
     function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
@@ -931,18 +1348,20 @@
 
     function setMode(mode) {
       document.querySelectorAll(".pill").forEach((p) => p.classList.toggle("active", p.dataset.mode === mode));
-      const isSleep = mode === "sleep";
-      document.getElementById("poseSit").classList.toggle("hidden", isSleep);
-      document.getElementById("poseSleep").classList.toggle("hidden", !isSleep);
+      document.getElementById("poseSit").classList.toggle("hidden", mode === "sleep" || mode === "butt");
+      document.getElementById("poseButt").classList.toggle("hidden", mode !== "butt");
+      document.getElementById("poseSleep").classList.toggle("hidden", mode !== "sleep");
 
-      ["propBone", "propWater", "propStudy"].forEach((id) => document.getElementById(id).classList.add("hidden"));
+      ["propBone", "propWater", "propStudy", "propQuestion"].forEach((id) => document.getElementById(id).classList.add("hidden"));
       document.getElementById("sitTongue").classList.toggle("hidden", mode === "eat");
+      document.getElementById("sitHeadGroup").setAttribute("transform", mode === "curious" ? "rotate(-8 105 90)" : "");
       document.getElementById("eyesSitNormal").classList.remove("hidden");
       document.getElementById("eyesSitHappy").classList.add("hidden");
 
       if (mode === "eat") document.getElementById("propBone").classList.remove("hidden");
       if (mode === "water") document.getElementById("propWater").classList.remove("hidden");
       if (mode === "study") document.getElementById("propStudy").classList.remove("hidden");
+      if (mode === "curious") document.getElementById("propQuestion").classList.remove("hidden");
     }
 
     function spawnHeart(symbol = "💗") {
@@ -972,16 +1391,8 @@
 
     const state = loadState();
     saveState(state);
-    addLove(0);
-
-    const hour = new Date().getHours();
-    if (hour >= 23 || hour < 6) {
-      setMode("sleep");
-      setSpeech(MODE_LINES.sleep);
-    } else if ((hour >= 11 && hour <= 13) || (hour >= 17 && hour <= 19)) {
-      setMode("eat");
-      setSpeech(MODE_LINES.eat);
-    }
+    renderLove();
+    setMode("default");
 
     document.getElementById("petWrap").addEventListener("click", () => {
       bounceHappy("💗");
@@ -996,28 +1407,46 @@
       });
     });
 
+    // 惊喜按钮：烟花 & 满屏爱心
+    document.getElementById("btnFirework").addEventListener("click", () => {
+      launchFireworks(5);
+      setMode("default");
+      bounceHappy("🎆");
+      setSpeech("砰砰砰🎆 为辛苦复习的笑笑主人放一场专属烟花！累了就停下来看看烟花歇一歇，你真的超级棒✨");
+    });
+
+    document.getElementById("btnHeartRain").addEventListener("click", () => {
+      launchHeartRain();
+      setMode("butt");
+      bounceHappy("💖");
+      setSpeech("满屏的爱心都砸向笑笑主人啦💖 不管发生什么，永远都会有我在，不要太焦虑哦，otto小狗最最最喜欢你！");
+    });
+
     document.getElementById("btnEat").addEventListener("click", () => {
       state.meal += 1;
+      state.logs.push(`${nowTimeStr()} 🍚 乖乖吃饭`);
       saveState(state);
-      addLove(8);
+      addLove(10);
       setMode("eat");
       bounceHappy("🍚");
-      setSpeech(`太棒啦！笑笑主人今天已经乖乖吃了 ${state.meal} 顿饭啦🎉 多吃点饭身体才会棒棒的，otto小狗给你摇尾巴鼓掌！`);
+      setSpeech(`太棒啦！${nowTimeStr()} 笑笑主人乖乖吃了今天第 ${state.meal} 顿饭🎉 多吃点饭身体才会棒棒的，otto小狗给你摇尾巴鼓掌！`);
     });
 
     document.getElementById("btnWater").addEventListener("click", () => {
       state.water += 1;
+      state.logs.push(`${nowTimeStr()} 💧 喝温水`);
       saveState(state);
       addLove(5);
       setMode("water");
       bounceHappy("💧");
-      setSpeech(`咕噜咕噜～今天第 ${state.water} 杯水打卡成功！水润润的笑笑主人复习也更有精神啦✨`);
+      setSpeech(`咕噜咕噜～${nowTimeStr()} 今天第 ${state.water} 杯水打卡成功！水润润的笑笑主人复习也更有精神啦✨`);
     });
 
     document.getElementById("btnStudy").addEventListener("click", () => {
       state.study += 1;
+      state.logs.push(`${nowTimeStr()} 📖 认真复习`);
       saveState(state);
-      addLove(10);
+      addLove(15);
       setMode("study");
       bounceHappy("⭐");
       setSpeech(pick(STUDY_BOOST));
@@ -1025,15 +1454,10 @@
 
     document.getElementById("btnHug").addEventListener("click", () => {
       setMode("default");
-      addLove(4);
+      addLove(5);
       bounceHappy("🫂");
-      spawnHeart("💛");
+      launchHeartRain();
       setSpeech(pick(COMFORT_LINES));
-    });
-
-    document.getElementById("couponBtn").addEventListener("click", () => {
-      bounceHappy("🎁");
-      setSpeech("🎉 恭喜笑笑主人亲密度满 100！解锁【考完期末专属兑换券】：凭截图找你的 otto小狗兑换「一杯超好喝奶茶 + 一顿想吃的大餐 + 无限次抱抱」！💌");
     });
 
     document.getElementById("worryBtn").addEventListener("click", () => {
@@ -1045,7 +1469,7 @@
       }
       input.value = "";
       bounceHappy("✨", "munch");
-      addLove(5);
+      addLove(6);
       setSpeech(`啊呜一口吃掉啦！『${val}』已经被 otto小狗消化成空气咯💨 不要太焦虑哦，有什么事情都有我呢，压力大了随时找我说说话，不管发生什么永远都会有我在！`);
     });
 
@@ -1081,10 +1505,12 @@
           btn.textContent = "开始陪学";
           document.getElementById("pomoStatus").textContent = "太棒啦！刚完成 1 个番茄钟🎉";
           state.study += 1;
+          state.logs.push(`${nowTimeStr()} 🍅 完成番茄钟`);
           saveState(state);
-          addLove(15);
+          addLove(20);
+          launchFireworks(5);
           bounceHappy("🎉");
-          setSpeech("叮咚！25 分钟专注完成啦👏 笑笑主人超厉害！快放下书喝口温水、活动一下脖子休息 5 分钟吧💧");
+          setSpeech("叮咚！25 分钟专注完成啦👏 为笑笑主人放一场专属烟花🎆 快放下书喝口温水、活动一下脖子休息 5 分钟吧💧");
         }
       }, 1000);
     });
@@ -1094,7 +1520,7 @@
       pomoSeconds = 25 * 60;
       renderPomo();
       document.getElementById("pomoStart").textContent = "开始陪学";
-      document.getElementById("pomoStatus").textContent = "专注 25 分钟，otto 乖乖守着你";
+      document.getElementById("pomoStatus").textContent = "专注 25 分钟，完成自动放烟花！";
     });
 
     let noteIdx = 0;
@@ -1110,10 +1536,11 @@
       localStorage.removeItem(LOVE_KEY);
       localStorage.removeItem(CD_KEY);
       love = 0;
-      addLove(0);
+      renderLove();
       state.meal = 0;
       state.water = 0;
       state.study = 0;
+      state.logs = [];
       saveState(state);
       countdowns = [...DEFAULT_COUNTDOWNS];
       saveCountdowns(countdowns);
